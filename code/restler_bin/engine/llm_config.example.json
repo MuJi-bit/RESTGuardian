@@ -1,0 +1,24 @@
+{
+  "api_key": null,
+  "api_key_env": "RESTGUARDIAN_LLM_API_KEY",
+  "base_url": "https://api.deepseek.com/v1",
+  "model": "deepseek-chat",
+  "organization": null,
+  "timeout_seconds": 60,
+  "max_retries": 3,
+  "temperatures": {
+    "classification": null,
+    "body_correction": 0.7,
+    "url_correction": 0.7,
+    "regeneration": 0.8,
+    "immediate_fix": 0.2
+  },
+  "response_format": {
+    "type": "json_object"
+  },
+  "extra_body": {
+    "enable_search": true
+  },
+  "default_headers": null,
+  "agent_max_tokens": 1500
+}

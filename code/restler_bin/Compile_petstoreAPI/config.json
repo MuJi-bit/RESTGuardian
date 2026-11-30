@@ -1,0 +1,23 @@
+{
+  "SwaggerSpecFilePath": [
+    "/home/our_scheme_2/swagger/petstore.json"
+  ],
+  "GrammarOutputDirectoryPath": "/home/CCS_Artifact/restler_bin/Compile_test",
+  "IncludeOptionalParameters": true,
+  "UseHeaderExamples": true,
+  "UsePathExamples": false,
+  "UseQueryExamples": true,
+  "UseBodyExamples": true,
+  "UseAllExamplePayloads": false,
+  "DiscoverExamples": false,
+  "ExamplesDirectory": "",
+  "DataFuzzing": true,
+  "ReadOnlyFuzz": false,
+  "ResolveQueryDependencies": true,
+  "ResolveBodyDependencies": true,
+  "ResolveHeaderDependencies": false,
+  "UseRefreshableToken": true,
+  "AllowGetProducers": false,
+  "TrackFuzzedParameterNames": false,
+  "CustomDictionaryFilePath": "/home/CCS_Artifact/restler_bin/Compile_test/defaultDict.json"
+}

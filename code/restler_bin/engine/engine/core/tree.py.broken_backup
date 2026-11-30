@@ -1,0 +1,1146 @@
+13"""build API tree"""
+import random
+import hashlib
+from utils.readJson import organize_json
+import math
+
+class APINode:
+    """多叉树节点类 (已具象化为具体端?"""
+    
+    def __init__(self, category, type, path, method, mutation=0.9, score=10):
+        """
+        Args:
+            category (string): 扢属的类别 (对应 tag)
+            type (string): CRUD关系 ('C', 'R', 'U', 'D')
+            path (string): 具体的API路径 (?'/api/v4/projects')
+            method (string): HTTP方法 (?'post', 'get')
+            mutation (float): 被为变异源的概率，范?-1
+            score (int): 多臂老虎机机制中的权重得?
+        """
+        self.category = category
+        self.type = type
+        self.path = path
+        self.method = method
+        self.mutation = max(0.0, min(1.0, mutation))
+        self.score = score
+        self.children = []
+        # 为了兼容之前的打印和哈希逻辑，将 value 设为具体的请求标?
+        self.value = f"{method} {path}" 
+    
+    def add_child(self, child_node):
+        if len(self.children) >= 2:
+            self.children.insert(1, child_node)
+        else:
+            self.children.append(child_node)
+    
+    def add_children(self, *child_nodes):
+        self.children.extend(child_nodes)
+    
+    def __str__(self):
+        """
+        返回节点的string表示
+        """
+        return f"APINode({self.value}, Score: {self.score})"
+
+class MultiTree:
+    """多叉树类"""
+
+    def __init__(self, root_category=None, root_type=None, root_path=None, root_method=None):
+        """
+        初始化多叉树
+        
+        Args:
+            root_value: 根节点的?
+        """
+        self.root = APINode(root_category, root_type, root_path, root_method)
+    
+    def set_root(self, root_node: APINode):
+        """
+        设置根节?
+        
+        Args:
+            root_node: 根节?
+        """
+        del self.root
+        self.root = root_node
+    
+    def preorder_traversal(self, node=None, result=None):
+        """
+        前序遍历多叉树（根节?扢有子节点?
+        
+        Args:
+            node: 当前遍历的节?
+            result: 存储遍历结果的列?
+            
+        Returns:
+            list: 前序遍历结果
+        """
+        if result is None:
+            result = []
+        
+        if node is None:
+            node = self.root
+        
+        if node is None:
+            return result
+        
+        # 访问当前节点
+        result.append(node.value)
+        
+        # 遍历扢有子节点
+        for child in node.children:
+            self.preorder_traversal(child, result)
+        
+        return result
+    
+    def level_order_traversal(self):
+        """
+        层次遍历多叉?
+        
+        Returns:
+            list: 层次遍历结果
+        """
+        if self.root is None:
+            return []
+        
+        result = []
+        queue = [self.root]
+        
+        while queue:
+            current = queue.pop(0)
+            result.append(current.value)
+            
+            # 将所有子节点加入队列
+            queue.extend(current.children)
+        
+        return result
+    
+    def display_tree(self, node=None, level=0, prefix="Root: "):
+        """
+        以树形结构显示多叉树
+        
+        Args:
+            node: 当前节点
+            level: 当前层级
+            prefix: 前缀字符?
+        """
+        if node is None:
+            node = self.root
+        
+        if node is None:
+            print("Empty tree")
+            return
+        
+        print(" " * (level * 4) + prefix + str(node.value))
+        
+        for i, child in enumerate(node.children):
+            child_prefix = f"C{i+1}--- "
+            self.display_tree(child, level + 1, child_prefix)
+    
+    def find_node(self, value, node=None):
+        """
+        查找包含指定值的节点
+        
+        Args:
+            value: 要查找的?
+            node: 弢始查找的节点
+            
+        Returns:
+            APINode or None: 找到的节点或None
+        """
+        if node is None:
+            node = self.root
+        
+        if node is None:
+            return None
+        
+        if node.value == value:
+            return node
+        
+        for child in node.children:
+            found = self.find_node(value, child)
+            if found:
+                return found
+        
+        return None
+    
+    def get_height(self, node=None):
+        """
+        获取树的高度
+        
+        Args:
+            node: 当前节点
+            
+        Returns:
+            int: 树的高度
+        """
+        if node is None:
+            node = self.root
+        
+        if node is None:
+            return 0
+        
+        if not node.children:
+            return 1
+        
+        max_child_height = 0
+        for child in node.children:
+            child_height = self.get_height(child)
+            if child_height > max_child_height:
+                max_child_height = child_height
+        
+        return max_child_height + 1
+    
+    def get_all_nodes(self, node=None, nodes_list=None):
+        """
+        获取树中扢有节点的列表
+        
+        Args:
+            node: 当前节点
+            nodes_list: 存储节点的列?
+            
+        Returns:
+            list: 扢有节点的列表
+        """
+        if nodes_list is None:
+            nodes_list = []
+        
+        if node is None:
+            node = self.root
+        
+        if node is None:
+            return nodes_list
+        
+        # 添加当前节点
+        nodes_list.append(node)
+        
+        # 递归添加扢有子节点
+        for child in node.children:
+            self.get_all_nodes(child, nodes_list)
+        
+        return nodes_list
+    
+    def random_select_node(self) -> APINode:
+        """
+        根据mutation值随机择树中的一个节?
+        mutation值越高，被中的概率越?
+        
+        Returns:
+            APINode: 随机选择的节?
+        """
+        all_nodes = self.get_all_nodes()
+        
+        # 计算扢有节点的mutation值和
+        total_mutation = sum(node.mutation for node in all_nodes)
+        
+        if total_mutation == 0:
+            # 如果扢有mutation都为0，则均匀随机选择
+            return random.choice(all_nodes)
+        
+        # 使用加权随机选择
+        rand_val = random.uniform(0, total_mutation)
+        cumulative = 0
+        
+        for node in all_nodes:
+            cumulative += node.mutation
+            if rand_val <= cumulative:
+                return node
+        
+        # 如果由于浮点数精度问题没有返回，返回朢后一个节?
+        return all_nodes[-1]
+    
+    def set_mutation_for_node(self, value, mutation):
+        """
+        为指定的节点设置mutation?
+        
+        Args:
+            value: 节点的?
+            mutation: 新的mutation值（0-1?
+            
+        Returns:
+            bool: 是否成功设置
+        """
+        node = self.find_node(value)
+        if node:
+            node.mutation = max(0.0, min(1.0, mutation))
+            return True
+        return False
+    
+    def get_mutation_distribution(self):
+        """
+        获取扢有节点的mutation值分?
+        
+        Returns:
+            dict: 包含节点值和对应mutation值的字典
+        """
+        all_nodes = self.get_all_nodes()
+        distribution = {}
+        
+        for node in all_nodes:
+            distribution[node.value] = node.mutation
+        
+        return distribution
+    
+    def copy_subtree(self, node: APINode) -> APINode:
+        """
+        复制以指定节点为根的子树
+        
+        Args:
+            node: 要复制的子树根节?
+            
+        Returns:
+            APINode: 复制后的新子树根节点
+        """
+        if node is None:
+            return None
+        
+        # 适配新的 APINode 参数结构，同时继承原有的 score
+        new_node = APINode(
+            category=node.category, 
+            type=node.type, 
+            path=node.path, 
+            method=node.method, 
+            mutation=node.mutation,
+            score=node.score
+        )
+        
+        for child in node.children:
+            new_child = self.copy_subtree(child)
+            if new_child:
+                new_node.add_child(new_child)
+        
+        return new_node
+    
+    def compare_subtrees(self, node1: APINode, node2: APINode) -> bool:
+        """
+        比较两棵子树是否值完全相?
+        
+        Args:
+            node1: 第一棵子树的根节?
+            node2: 第二棵子树的根节?
+            
+        Returns:
+            bool: 如果两棵子树值完全相同则返回True，否则返回False
+        """
+        # 如果两个节点都为None，则相同
+        if node1 is None and node2 is None:
+            return True
+        
+        # 如果只有丢个节点为None，则不同
+        if node1 is None or node2 is None:
+            return False
+        
+        # 比较当前节点的?
+        if node1.value != node2.value:
+            return False
+        
+        # 比较子节点数?
+        if len(node1.children) != len(node2.children):
+            return False
+        
+        # 递归比较扢有子节点
+        for child1, child2 in zip(node1.children, node2.children):
+            if not self.compare_subtrees(child1, child2):
+                return False
+        
+        return True
+    
+    def is_subtree_identical(self, subtree_root: APINode) -> bool:
+        """
+        棢查指定子树是否与树中某个子树完全相同
+        
+        Args:
+            subtree_root: 要比较的子树的根节点
+            
+        Returns:
+            bool: 如果树中存在完全相同的子树则返回True，否则返回False
+        """
+        if subtree_root is None:
+            return False
+        
+        all_nodes = self.get_all_nodes()
+        
+        for node in all_nodes:
+            if self.compare_subtrees(node, subtree_root):
+                return True
+        
+        return False
+
+runtime_request_dependencies = {}
+runtime_preprocessing_producers = set()
+
+def _normalize_method(method):
+    return (method or '').upper()
+
+def _normalize_path(path):
+    if not path:
+        return ''
+
+    normalized = path.strip()
+    if not normalized.startswith('/'):
+        normalized = '/' + normalized.lstrip('/')
+
+    if normalized.startswith('/v4/'):
+        normalized = normalized[3:]
+    elif normalized == '/v4':
+        normalized = '/'
+
+    return normalized
+
+def _get_request_key(method, path):
+    return (_normalize_method(method), _normalize_path(path))
+
+def initialize_runtime_dependencies(fuzzing_requests):
+    global runtime_request_dependencies
+    global runtime_preprocessing_producers
+
+    runtime_request_dependencies = {}
+    runtime_preprocessing_producers = set()
+
+    if not fuzzing_requests:
+        return
+
+    preprocessing_requests = getattr(fuzzing_requests, 'preprocessing_requests', [])
+    preprocessing_request_ids = {id(req) for req in preprocessing_requests}
+
+    for req in getattr(fuzzing_requests, 'all_requests', []):
+        request_key = _get_request_key(req.method, req.endpoint_no_dynamic_objects)
+        if not request_key[0] or not request_key[1]:
+            continue
+
+        dependency_entry = runtime_request_dependencies.setdefault(
+            request_key,
+            {'consumes': set(), 'produces': set()}
+        )
+        dependency_entry['consumes'].update(req.consumes)
+        dependency_entry['produces'].update(req.produces)
+
+        if id(req) in preprocessing_request_ids:
+            runtime_preprocessing_producers.update(req.produces)
+
+def _get_request_dependencies(node):
+    return runtime_request_dependencies.get(
+        _get_request_key(node.method, node.path),
+        {'consumes': set(), 'produces': set()}
+    )
+
+def _get_request_consumes(node):
+    return set(_get_request_dependencies(node).get('consumes', set()))
+
+def _get_request_produces(node):
+    return set(_get_request_dependencies(node).get('produces', set()))
+
+def _collect_subtree_nodes(node, nodes_list=None):
+    if nodes_list is None:
+        nodes_list = []
+
+    if node is None:
+        return nodes_list
+
+    nodes_list.append(node)
+    for child in node.children:
+        _collect_subtree_nodes(child, nodes_list)
+
+    return nodes_list
+
+def _collect_nodes_before_target(current_node, target_node, collected_nodes):
+    if current_node is None:
+        return False
+
+    if current_node is target_node:
+        return True
+
+    collected_nodes.append(current_node)
+    for child in current_node.children:
+        if _collect_nodes_before_target(child, target_node, collected_nodes):
+            return True
+
+    return False
+
+def _collect_prefix_for_insertion(current_node, target_parent, insertion_index, collected_nodes):
+    if current_node is None:
+        return False
+
+    collected_nodes.append(current_node)
+
+    if current_node is target_parent:
+        for child in current_node.children[:insertion_index]:
+            _collect_subtree_nodes(child, collected_nodes)
+        return True
+
+    for child in current_node.children:
+        if _collect_prefix_for_insertion(child, target_parent, insertion_index, collected_nodes):
+            return True
+
+    return False
+
+def _get_prefix_nodes_for_addition(tree, mutation_node):
+    if tree is None or tree.root is None or mutation_node is None:
+        return []
+
+    insertion_index = 1 if len(mutation_node.children) >= 2 else len(mutation_node.children)
+    prefix_nodes = []
+    _collect_prefix_for_insertion(tree.root, mutation_node, insertion_index, prefix_nodes)
+    return prefix_nodes
+
+def _get_prefix_nodes_for_replacement(tree, mutation_node):
+    if tree is None or tree.root is None or mutation_node is None:
+        return []
+
+    prefix_nodes = []
+    _collect_nodes_before_target(tree.root, mutation_node, prefix_nodes)
+    return prefix_nodes
+
+def _dependencies_satisfied_for_node(node, available_produces):
+    request_consumes = _get_request_consumes(node)
+    if not request_consumes:
+        return True
+
+    return request_consumes.issubset(available_produces)
+
+def _subtree_dependencies_satisfied(prefix_nodes, subtree_root):
+    available_produces = set(runtime_preprocessing_producers)
+
+    for node in prefix_nodes:
+        available_produces.update(_get_request_produces(node))
+
+    for node in _collect_subtree_nodes(subtree_root):
+        if not _dependencies_satisfied_for_node(node, available_produces):
+            return False
+        available_produces.update(_get_request_produces(node))
+
+    return True
+
+MAX_ENDPOINT_REPEAT = 3
+
+def _build_endpoint_occurrence_map(nodes_list):
+    occurrence_map = {}
+    for node in nodes_list:
+        request_key = _get_request_key(node.method, node.path)
+        occurrence_map[request_key] = occurrence_map.get(request_key, 0) + 1
+    return occurrence_map
+
+def _filter_repetitive_candidates(candidate_nodes, tree, parent_node, replaced_node=None):
+    if not candidate_nodes:
+        return []
+
+    current_nodes = tree.get_all_nodes() if tree and tree.root else []
+    occurrence_map = _build_endpoint_occurrence_map(current_nodes)
+
+    if replaced_node is not None:
+        replaced_key = _get_request_key(replaced_node.method, replaced_node.path)
+        if replaced_key in occurrence_map:
+            occurrence_map[replaced_key] -= 1
+            if occurrence_map[replaced_key] <= 0:
+                del occurrence_map[replaced_key]
+
+    parent_key = None
+    if parent_node is not None:
+        parent_key = _get_request_key(parent_node.method, parent_node.path)
+
+    child_keys = set()
+    if replaced_node is not None:
+        child_keys = {
+            _get_request_key(child.method, child.path)
+            for child in replaced_node.children
+        }
+
+    filtered_nodes = []
+    for candidate in candidate_nodes:
+        candidate_key = _get_request_key(candidate.method, candidate.path)
+
+        if parent_key is not None and candidate_key == parent_key:
+            continue
+
+        if child_keys and candidate_key in child_keys:
+            continue
+
+        if occurrence_map.get(candidate_key, 0) >= MAX_ENDPOINT_REPEAT:
+            continue
+
+        filtered_nodes.append(candidate)
+
+    return filtered_nodes
+
+def addAPITree(mutationNode: APINode, tree: MultiTree, templateAPI: list):
+    """
+    API树的增加操作
+
+    Args:
+        mutationNode (APINode): 变异节点
+        tree (MultiTree): ?
+        templateAPI (list): API模板
+
+    Returns:
+        MultiTree: 更新后的?
+    """
+    candidate_pool = []
+    
+    # 业务限制过滤候池
+    if mutationNode.type == 'C' and mutationNode is not tree.root:
+        candidate_pool = [n for n in templateAPI if n.category == mutationNode.category]
+    else:
+        candidate_pool = [n for n in templateAPI if n.category == mutationNode.category or n.type == 'C']
+    
+    # 容错：如果过滤后为空，回逢到全屢?
+    if not candidate_pool:
+        candidate_pool = templateAPI
+        
+    # 参数越级限制 ---
+    # mutationNode 是父节点，新加的子节点的参数数量朢多只能比父节点多 1
+    current_param_count = count_path_parameters(mutationNode.path)
+    valid_pool = [n for n in candidate_pool if count_path_parameters(n.path) <= current_param_count + 1]
+    
+    # 容错：如果过滤后为空，回逢到全屢池，但依然要满足参数限制
+    if not valid_pool:
+        valid_pool = [n for n in templateAPI if count_path_parameters(n.path) <= current_param_count + 1]
+    # 容错：如果过滤后为空，回逢到全屢池，但依然要满足参数限制
+    if not valid_pool:
+        return tree, None
+    
+    # 多臂老虎机加权择
+    prefix_nodes = _get_prefix_nodes_for_addition(tree, mutationNode)
+    valid_pool = [
+        n for n in valid_pool
+        if _subtree_dependencies_satisfied(prefix_nodes, n)
+    ]
+    if not valid_pool:
+        return tree, None
+
+    valid_pool = _filter_repetitive_candidates(valid_pool, tree, mutationNode)
+    if not valid_pool:
+        return tree, None
+    
+    selected_node = select_node_by_mab_score(valid_pool)
+    new_node = tree.copy_subtree(selected_node)
+    mutationNode.add_child(new_node)
+    
+    # 变异疲劳机制
+    mutationNode.mutation -= 0.1
+    if mutationNode.mutation <= 0:
+        mutationNode.mutation = 0.9
+        
+    return tree, new_node
+
+def replaceAPITree(mutationNode: APINode, tree: MultiTree, templateAPI: list):
+    """
+    API树的替换操作
+
+    Args:
+        mutationNode (APINode): 要替换的变异节点
+        tree (MultiTree): ?
+        templateAPI (list): API模板
+
+    Returns:
+        MultiTree: 更新后的?
+    """
+    candidate_pool = []
+    if mutationNode.type == 'C' and mutationNode is not tree.root:
+        candidate_pool = [n for n in templateAPI if n.category == mutationNode.category]
+    else:
+        candidate_pool = [n for n in templateAPI if n.category == mutationNode.category or n.type == 'C']
+        
+    if not candidate_pool:
+        candidate_pool = templateAPI
+    
+    # 参数限制（与 addAPITree 保持丢致的防越级辑?---
+    current_param_count = count_path_parameters(mutationNode.path)
+    # 替换时，新节点的参数数量朢好不要超过原节点的参数数量，以防止后续树结构参数断层
+    valid_pool = [n for n in candidate_pool if count_path_parameters(n.path) <= current_param_count]
+    
+    if not valid_pool:
+        valid_pool = [n for n in templateAPI if count_path_parameters(n.path) <= current_param_count]
+        
+    if not valid_pool:
+        return tree, None
+        
+    # 多臂老虎机加权择
+    prefix_nodes = _get_prefix_nodes_for_replacement(tree, mutationNode)
+    valid_pool = [
+        n for n in valid_pool
+        if _subtree_dependencies_satisfied(prefix_nodes, n)
+    ]
+    if not valid_pool:
+        return tree, None
+
+    parent_node = None
+    for node in tree.get_all_nodes():
+        if mutationNode in node.children:
+            parent_node = node
+            break
+
+    valid_pool = _filter_repetitive_candidates(valid_pool, tree, parent_node, mutationNode)
+    if not valid_pool:
+        return tree, None
+        
+    selected_node = select_node_by_mab_score(valid_pool)
+    new_node = tree.copy_subtree(selected_node)
+            
+    if parent_node:
+        index = parent_node.children.index(mutationNode)
+        parent_node.children[index] = new_node
+        
+    mutationNode.mutation -= 0.1
+    if mutationNode.mutation <= 0:
+        mutationNode.mutation = 0.9
+        
+    return tree, new_node
+
+def delAPITree(mutationNode: APINode, tree: MultiTree):
+    """
+    API树的删除操作
+
+    Args:
+        mutationNode (APINode): 霢要被删除的节?
+        tree (MultiTree): API?
+
+    Returns:
+        MultiTree: 更新后的API?
+    """
+    # 找到mutationNode的父节点
+    parent_node = None
+    all_nodes = tree.get_all_nodes()
+    for node in all_nodes:
+        if mutationNode in node.children:
+            parent_node = node
+            break
+    # 如果找到父节点，删除子节?
+    if parent_node:
+        index = parent_node.children.index(mutationNode)
+        parent_node.children.pop(index)
+    return tree, None
+
+def randomOp(mutationNode: APINode, tree: MultiTree) -> int:
+    """
+    随机选择操作
+
+    Args:
+        mutationNode (APINode): 被中的变异节?
+        tree (MultiTree): API?
+
+    Returns:
+        int: 操作类型?=增加?=替换?=删除
+    """
+    if mutationNode is tree.root or mutationNode.type=='Login' or mutationNode.type=='Logout':
+        op = 1
+    else:
+        op = random.randint(1, 3)
+    return op
+
+# 新增：基于多臂虎机的端点选择算法
+def select_node_by_mab_score(candidate_nodes: list, temperature: float = 100.0):
+    """
+    根据多臂老虎机模型，利用带温度的 Softmax 函数进行加权随机选择?
+    
+    参数:
+        candidate_nodes: 候?API 节点列表
+        temperature: 温度参数。控制探索与利用的平衡?
+                     - 温度极高 (?1000): 趋近于纯随机抽样 (强探?
+                     - 温度适中 (?100): 平缓分差，保留区分度
+                     - 温度极低 (?1): 趋近于只选最高分 (强利?
+    """
+    if not candidate_nodes:
+        return None
+        
+    scores = [node.score for node in candidate_nodes]
+    
+    # 极端容错：如果全都没分，直接随机
+    if not scores:
+        return random.choice(candidate_nodes)
+        
+    # 数稳定优化：找到朢高分，所有分数减去最高分?
+    # 根据 Softmax 的平移不变，这不会改变最终的概率分布，但能完美防?math.exp() 溢出?
+    max_score = max(scores)
+    
+    weights = []
+    for score in scores:
+        try:
+            # 计算平移并除以温度后的指数权?
+            # 公式: e^((S_i - max_S) / T)
+            scaled_score = (score - max_score) / temperature
+            weight = math.exp(scaled_score)
+        except OverflowError:
+            # 理论上减?max_score 后指数项必然 <= 0，exp(x) 朢大为 1，不会溢出?
+            # 这里保留 except 是为了防御极小负数导致的 underflow (趋近?0)?
+            weight = 0.0
+            
+        weights.append(weight)
+        
+    # 极端容错：如果所有权重由于浮点数精度都变成了 0，回逢到均匢随机
+    total_weight = sum(weights)
+    if total_weight <= 0:
+        return random.choice(candidate_nodes)
+        
+    # 按照计算出的 Softmax 权重进行随机抽奖
+    selected = random.choices(candidate_nodes, weights=weights, k=1)[0]
+    return selected
+
+def update_mab_scores(tree: MultiTree, templateAPI: list, is_success: bool, new_node: APINode = None, new_coverage_values: set = None):
+    """
+    Update endpoint scores using coverage gain instead of raw success.
+    """
+    if not tree or not tree.root:
+        return
+
+    if new_coverage_values is None:
+        new_coverage_values = set()
+
+    participating_nodes = tree.get_all_nodes()
+    participating_values = set(node.value for node in participating_nodes)
+
+    for template_node in templateAPI:
+        if template_node.value not in participating_values:
+            template_node.score = max(template_node.score, 1)
+            continue
+
+        if not is_success:
+            template_node.score -= 5
+        elif new_coverage_values:
+            if template_node.value in new_coverage_values:
+                template_node.score += 100
+            else:
+                template_node.score += 50
+        else:
+            template_node.score += 1
+
+        template_node.score = max(template_node.score, 1)
+
+def count_path_parameters(path):
+    """
+    计算API路径中的输入参数数量
+    
+    Args:
+        path (str): API路径，如 '/projects/{id}/deploy_keys'
+        
+    Returns:
+        int: 路径中的参数数量
+    """
+    if not path:
+        return 0
+    
+    # 统计路径?{param} 格式的参数数?
+    count = 0
+    i = 0
+    while i < len(path):
+        if path[i] == '{':
+            count += 1
+            # 跳过到下丢?}
+            while i < len(path) and path[i] != '}':
+                i += 1
+        i += 1
+    
+    return count
+
+def calculate_prefix_match_length(seq1, seq2):
+    """
+    计算两个序列的前缢匹配长度
+    
+    Args:
+        seq1 (list): 第一个序?
+        seq2 (list): 第二个序?
+        
+    Returns:
+        int: 前缀匹配长度（从弢头开始连续相同元素的数量?
+    """
+    if seq1 is None or seq2 is None:
+        return 0
+    
+    min_len = min(len(seq1), len(seq2))
+    match_length = 0
+    
+    for i in range(min_len):
+        if seq1[i] == seq2[i]:
+            match_length += 1
+        else:
+            break
+    
+    return match_length
+
+global tree
+global templateAPI
+global hashValue
+global api_paths
+global previous_preList  # 添加全局变量保存前一个序?
+
+api_paths = None
+previous_preList = None  # 初始化前丢个序?
+
+def _init_APItree_(successful_endpoints: list, preserve_template: bool = False):
+    """
+    初始化或重置 API ?
+    :param preserve_template: 是否保留全局?templateAPI 分数?(软重?
+    """
+    global tree
+    global templateAPI
+    global api_paths
+    global hashValue
+    
+    if api_paths is None:
+        api_paths = organize_json()
+    
+    # 如果不保留模板，或模板为空，才进行彻底的初始?
+    if not preserve_template or not templateAPI:
+        # 1. 统计各个 tag 下的端点数量，用于初始化 MAB 权重
+        tag_counts = {}
+        for api in api_paths:
+            category = api.get('tag', 'default').split('.')[0]
+            tag_counts[category] = tag_counts.get(category, 0) + 1
+
+        baseScore = 10
+        templateAPI = []
+        hashValue = [] # 硬重置时清空哈希?
+        
+        for api in api_paths:
+            tag = api.get('tag', 'default')
+            method = api.get('method', 'get')
+            path = api.get('path', '')
+            crud_type = api.get('crud_type', '')
+            
+            # MAB 权重初始化：数量 * baseScore
+            initial_score = max(tag_counts.get(tag.split('.')[0], 1) * baseScore, 5) # 朢低保??
+            
+            node = APINode(
+                category=tag.split('.')[0], type=crud_type, path=path, method=method, 
+                mutation=0.9, score=initial_score
+            )
+            templateAPI.append(node)
+
+    # 2. 统计得到成功响应的端?
+    successful_api = []
+    for endpoint in successful_endpoints:
+        for api_path in api_paths:
+            possible_endpoints = [api_path['path'], '/v4' + api_path['path']]
+            if endpoint in possible_endpoints:
+                successful_api.append(api_path['path'])
+                
+    # 3. 选择根节?(无论是硬重置还是软重置，都需要换丢个根节点重新弢?
+    c_type_apis = [api for api in templateAPI if api.type == 'C' and api.path in successful_api]
+
+    if c_type_apis:
+        selected_root = random.choice(c_type_apis)
+    else:
+        fallback_nodes = [api for api in templateAPI if api.path in successful_api]
+        if fallback_nodes:
+            selected_root = random.choice(fallback_nodes)
+        else:
+            all_c_nodes = [api for api in templateAPI if api.type == 'C']
+            selected_root = random.choice(all_c_nodes) if all_c_nodes else templateAPI[0]
+
+    tree = MultiTree()
+    tree.set_root(tree.copy_subtree(selected_root))
+    
+    # 避免刷屏，建议把这个 display_tree 注释?
+    # tree.display_tree() 
+    return tree, templateAPI
+
+def adjust_tree():
+    global tree
+    global templateAPI
+    global hashValue
+    OLD_TREE = True
+    pre_tree = None
+    mutationNode = None
+    new_node = None
+    while OLD_TREE:
+        pre_tree = MultiTree()
+        pre_tree.set_root(tree.copy_subtree(tree.root))
+        mutationNode = tree.random_select_node()
+        if len(tree.get_all_nodes()) < 5:
+            op = 1
+            tree, new_node = addAPITree(mutationNode, tree, templateAPI)
+        else:
+            op = randomOp(mutationNode, tree)
+            if op == 1:
+                tree, new_node = addAPITree(mutationNode, tree, templateAPI)
+            elif op == 2:
+                tree, new_node = replaceAPITree(mutationNode, tree, templateAPI)
+            elif op == 3:
+                tree, new_node = delAPITree(mutationNode, tree)
+        preList = tree.preorder_traversal()
+        apistr = ''
+        for api in preList:
+            apistr += api
+        apiSeqHash = hashlib.sha256(apistr.encode('utf-8'))
+        if apiSeqHash not in hashValue:
+            hashValue.append(apiSeqHash)
+            OLD_TREE = False
+        else:
+            del tree
+            tree = pre_tree
+    return tree, pre_tree, new_node
+
+def add_tree_to_template(tree_to_add: MultiTree):
+    """
+    将树添加到templateAPI?
+    
+    Args:
+        tree_to_add: 要添加的?
+        
+    Returns:
+        bool: 是否成功添加
+    """
+    global templateAPI
+    if tree_to_add and tree_to_add.root:
+        # 将MultiTree转换为APINode
+        # 我们霢要复制根节点及其扢有子节点
+        root_node = tree_to_add.root
+        # 复制整个子树
+        copied_root = tree_to_add.copy_subtree(root_node)
+        if copied_root:
+            templateAPI.append(copied_root)
+            return True
+    return False
+
+def check_sequence_parameters(nodes_list):
+    """
+    棢查生成的具体端点序列是否满足参数依赖限制
+    """
+    if not nodes_list:
+        return False
+        
+    # 限制 1: 棢查第丢个端点是否有输入参数 (跳过该组?
+    if count_path_parameters(nodes_list[0].path) > 0:
+        return False
+        
+    # 限制 2: 棢查输入参数越级问题与依赖关系
+    prev_param_count = 0
+    # 将变量名?available_requests 改为 available_produces 更符合语?
+    available_produces = set() 
+    
+    for node in nodes_list:
+        current_param_count = count_path_parameters(node.path)
+        # The next endpoint cannot introduce more than one new path parameter level.
+        if current_param_count > prev_param_count + 1:
+            return False
+            
+        # 棢查当前节点需要的参数是否在已产生的参数池?
+        if not _dependencies_satisfied_for_node(node, available_produces):
+            return False
+            
+        # 【修复核心将当前节点产生的变??'id', 'name')加入参数?
+        available_produces.update(_get_request_produces(node))
+        
+        prev_param_count = current_param_count
+        
+    return True
+
+def generate_sequence_according_to_tree():
+    """
+    直接从树结构生成确定的具体API序列，并应用参数棢?
+    """
+    global api_paths, tree, previous_preList
+    
+    # 获取当前树的扢有节点对?(前序遍历顺序)
+    current_nodes = tree.get_all_nodes()
+    # 保持原有的字符串列表用于哈希和前缢匹配
+    current_preList = tree.preorder_traversal()
+    
+    # 计算前缀匹配长度
+    prefix_match_length = 0
+    if previous_preList is not None:
+        prefix_match_length = calculate_prefix_match_length(previous_preList, current_preList)
+    
+    combinations = []
+    
+    '''
+    # 执行参数限制校验
+    if check_sequence_parameters(current_nodes):
+        # 如果校验通过，直接构?driver.py 霢要的格式 (不需要再做全排列组合?
+        seq_dicts = []
+        for node in current_nodes:
+            seq_dicts.append({
+                'method': node.method,
+                'path': node.path,
+                'tag': node.category
+            })
+        combinations.append(seq_dicts)
+    '''
+    seq_dicts = []
+    for node in current_nodes:
+        seq_dicts.append({
+            'method': node.method,
+            'path': node.path,
+            'tag': node.category
+        })
+    combinations.append(seq_dicts)
+    # 记录到日志文?
+    with open('log.txt', "a") as f:
+        f.write(f"Generation: {current_preList}\n")
+        if combinations:
+            f.write("Status: Valid Sequence (Passed parameter checks)\n")
+        else:
+            f.write("Status: Invalid Sequence (Violated parameter constraints, skipped)\n")
+        f.write('\n')
+    
+    # 更新前一个序?
+    previous_preList = current_preList
+    
+    # 返回组合列表和前缢匹配长度
+    return combinations, prefix_match_length
+            
+            
+'''
+if __name__ == "__main__":
+    logName = 'log.txt'
+    api_paths = organize_json()
+    API = []
+    for api_path in api_paths:
+        if api_path['tag'] not in API:
+            API.append(api_path['tag'])
+    print(API)
+    templateAPI = []
+    hashValue = []
+    for api in API:
+        if '.' in api:
+            category, Type = api.split('.')[0], api.split('.')[1]
+            if Type == 'R':
+                templateAPI.append(APINode(category, Type, api, 0.5))
+            elif Type != 'Login' and Type != 'Logout':
+                templateAPI.append(APINode(category, Type, api))
+    for api in templateAPI:
+        print(api.value)
+    tree = MultiTree()
+    root = APINode("user", "C", "user.C")
+    tree.set_root(root)
+    tree = initAPITree(tree, API)
+    tree.display_tree()
+    for i in range(0, 100):
+        pre_tree = MultiTree()
+        pre_tree.set_root(tree.copy_subtree(tree.root))
+        mutationNode = tree.random_select_node()
+        op = randomOp(mutationNode, tree)
+        if op == 1:     
+            tree = addAPITree(mutationNode, tree, templateAPI)
+        elif op == 2:
+            tree = replaceAPITree(mutationNode, tree, templateAPI)
+        elif op == 3:
+            tree = delAPITree(mutationNode, tree)
+        preList = tree.preorder_traversal()
+        apistr = ''
+        for api in preList:
+            apistr += api
+        apiSeqHash = hashlib.sha256(apistr.encode('utf-8'))
+        if apiSeqHash not in hashValue:
+            hashValue.append(apiSeqHash)
+            del pre_tree
+        else:
+            del tree
+            tree = pre_tree
+            continue
+        # 此处应有测试该序列是否能跑，能就是存储进template
+        # 将mutationNode对应的子树复制到templateAPI?
+        if mutationNode is not tree.root and mutationNode.type != 'Login' and mutationNode.type != 'Logout':
+            copied_subtree = tree.copy_subtree(mutationNode)
+            if copied_subtree and not any(node.value == copied_subtree.value for node in templateAPI):
+                templateAPI.append(copied_subtree)
+        generation = tree.preorder_traversal()
+        with open(logName, "a") as f:
+            f.write("Generation{}: {}\n".format(i, generation))
+            print_api_combinations(generation, api_paths, f)
+            f.write('\n')
+        # print(tree.preorder_traversal())
+        # print(tree.display_tree())
+        
+        # print(tree.get_mutation_distribution())
+        # print(tree.get_height())
+'''

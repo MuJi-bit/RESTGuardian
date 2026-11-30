@@ -1,0 +1,19 @@
+# Runtime dependencies for RESTGuardian.
+# Versions match the Python 3.10 environment on the CCS_Artifact server.
+
+# OpenAPI processing, LLM integration, and custom checkers
+PyYAML==5.4.1
+requests==2.33.1
+openai==2.31.0
+langchain-classic==1.0.3
+langchain-core==1.2.28
+langchain-openai==1.1.12
+langgraph==1.1.6
+playwright==1.58.0
+
+# PPO sequence routing
+numpy==2.2.6
+torch==2.12.0
+
+# Python 3.10 compatibility for typing.NotRequired
+typing_extensions==4.15.0

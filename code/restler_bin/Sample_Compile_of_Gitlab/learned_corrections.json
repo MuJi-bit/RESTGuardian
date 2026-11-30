@@ -1,0 +1,604 @@
+{
+  "POST /groups": {
+    "name": [
+      {
+        "value": "test-group-9f3a2c",
+        "attempts": 0,
+        "successes": 1,
+        "recent_responses": [
+          true
+        ]
+      },
+      {
+        "value": "QA Test Group e3f1a9",
+        "attempts": 0,
+        "successes": 1,
+        "recent_responses": [
+          true
+        ]
+      },
+      {
+        "value": "TestGroup9f3a2b",
+        "attempts": 0,
+        "successes": 1,
+        "recent_responses": [
+          true
+        ]
+      }
+    ],
+    "path": [
+      {
+        "value": "test-group-9f3a2c",
+        "attempts": 0,
+        "successes": 1,
+        "recent_responses": [
+          true
+        ]
+      },
+      {
+        "value": "qa-test-group-e3f1a9",
+        "attempts": 0,
+        "successes": 1,
+        "recent_responses": [
+          true
+        ]
+      },
+      {
+        "value": "test-group-9f3a2b-deploy",
+        "attempts": 0,
+        "successes": 1,
+        "recent_responses": [
+          true
+        ]
+      }
+    ],
+    "description": [
+      {
+        "value": "Test group created via API",
+        "attempts": 0,
+        "successes": 1,
+        "recent_responses": [
+          true
+        ]
+      }
+    ],
+    "visibility_level": [
+      {
+        "value": "0",
+        "attempts": 0,
+        "successes": 1,
+        "recent_responses": [
+          true
+        ]
+      }
+    ],
+    "lfs_enabled": [
+      {
+        "value": "false",
+        "attempts": 0,
+        "successes": 1,
+        "recent_responses": [
+          true
+        ]
+      }
+    ],
+    "request_access_enabled": [
+      {
+        "value": "true",
+        "attempts": 0,
+        "successes": 1,
+        "recent_responses": [
+          true
+        ]
+      }
+    ]
+  },
+  "POST /projects": {
+    "name": [
+      {
+        "value": "project-fuzz-8f3a91c2",
+        "attempts": 0,
+        "successes": 1,
+        "recent_responses": [
+          true
+        ]
+      }
+    ],
+    "path": [
+      {
+        "value": "project-fuzz-8f3a91c2",
+        "attempts": 0,
+        "successes": 1,
+        "recent_responses": [
+          true
+        ]
+      }
+    ],
+    "description": [
+      {
+        "value": "Fuzz test project",
+        "attempts": 0,
+        "successes": 1,
+        "recent_responses": [
+          true
+        ]
+      }
+    ],
+    "visibility_level": [
+      {
+        "value": "0",
+        "attempts": 0,
+        "successes": 1,
+        "recent_responses": [
+          true
+        ]
+      }
+    ]
+  },
+  "POST /projects/user/{user_id}": {
+    "name": [
+      {
+        "value": "fuzzproject-x7k9q2m4z",
+        "attempts": 0,
+        "successes": 1,
+        "recent_responses": [
+          true
+        ]
+      }
+    ]
+  },
+  "POST /projects/{id}/issues/{issue_id}/add_spent_time": {
+    "duration": [
+      {
+        "value": "1h",
+        "attempts": 0,
+        "successes": 0,
+        "recent_responses": [
+          false
+        ]
+      },
+      {
+        "value": "2h30m",
+        "attempts": 0,
+        "successes": 0,
+        "recent_responses": [
+          false
+        ]
+      }
+    ]
+  },
+  "POST /projects/{id}/issues/{issue_id}/move": {
+    "to_project_id": [
+      {
+        "value": "2",
+        "attempts": 0,
+        "successes": 0,
+        "recent_responses": [
+          false
+        ]
+      },
+      {
+        "value": "1",
+        "attempts": 0,
+        "successes": 0,
+        "recent_responses": [
+          false
+        ]
+      }
+    ],
+    "issue_iid": [
+      {
+        "value": "1",
+        "attempts": 0,
+        "successes": 0,
+        "recent_responses": [
+          false
+        ]
+      }
+    ]
+  },
+  "POST /projects/{id}/issues/{issue_id}/reset_spent_time": {
+    "issue_iid": [
+      {
+        "value": "1",
+        "attempts": 0,
+        "successes": 0,
+        "recent_responses": [
+          false
+        ]
+      }
+    ]
+  },
+  "POST /projects/{id}/issues/{issue_id}/reset_time_estimate": {
+    "issue_iid": [
+      {
+        "value": "1",
+        "attempts": 0,
+        "successes": 0,
+        "recent_responses": [
+          false
+        ]
+      }
+    ]
+  },
+  "POST /projects/{id}/issues/{issue_id}/time_estimate": {
+    "duration": [
+      {
+        "value": "1h",
+        "attempts": 0,
+        "successes": 0,
+        "recent_responses": [
+          false
+        ]
+      }
+    ]
+  },
+  "POST /projects/{id}/issues/{issue_id}/todo": {
+    "id": [
+      {
+        "value": "123",
+        "attempts": 0,
+        "successes": 0,
+        "recent_responses": [
+          false
+        ]
+      },
+      {
+        "value": "1",
+        "attempts": 0,
+        "successes": 0,
+        "recent_responses": [
+          false
+        ]
+      }
+    ],
+    "issue_iid": [
+      {
+        "value": "456",
+        "attempts": 0,
+        "successes": 0,
+        "recent_responses": [
+          false
+        ]
+      },
+      {
+        "value": "1",
+        "attempts": 0,
+        "successes": 0,
+        "recent_responses": [
+          false
+        ]
+      }
+    ]
+  },
+  "POST /projects/{id}/issues/{noteable_id}/notes": {
+    "body": [
+      {
+        "value": "This is a note created via API",
+        "attempts": 0,
+        "successes": 0,
+        "recent_responses": [
+          false
+        ]
+      },
+      {
+        "value": "This is a sample note content.",
+        "attempts": 0,
+        "successes": 0,
+        "recent_responses": [
+          false
+        ]
+      }
+    ],
+    "created_at": [
+      {
+        "value": "2024-06-01T12:00:00Z",
+        "attempts": 0,
+        "successes": 0,
+        "recent_responses": [
+          false
+        ]
+      }
+    ]
+  },
+  "POST /projects/{id}/merge_requests/{merge_request_id}/add_spent_time": {
+    "duration": [
+      {
+        "value": "3h30m",
+        "attempts": 0,
+        "successes": 0,
+        "recent_responses": [
+          false
+        ]
+      }
+    ]
+  },
+  "POST /projects/{id}/merge_requests/{merge_request_id}/reset_spent_time": {
+    "id": [
+      {
+        "value": "1",
+        "attempts": 0,
+        "successes": 0,
+        "recent_responses": [
+          false
+        ]
+      }
+    ],
+    "merge_request_id": [
+      {
+        "value": "1",
+        "attempts": 0,
+        "successes": 0,
+        "recent_responses": [
+          false
+        ]
+      }
+    ],
+    "merge_request_iid": [
+      {
+        "value": "1",
+        "attempts": 0,
+        "successes": 0,
+        "recent_responses": [
+          false
+        ]
+      }
+    ]
+  },
+  "POST /projects/{id}/merge_requests/{merge_request_id}/reset_time_estimate": {
+    "merge_request_iid": [
+      {
+        "value": "1",
+        "attempts": 0,
+        "successes": 0,
+        "recent_responses": [
+          false
+        ]
+      }
+    ]
+  },
+  "POST /projects/{id}/merge_requests/{merge_request_id}/time_estimate": {
+    "id": [
+      {
+        "value": "1",
+        "attempts": 0,
+        "successes": 0,
+        "recent_responses": [
+          false
+        ]
+      }
+    ],
+    "merge_request_iid": [
+      {
+        "value": "1",
+        "attempts": 0,
+        "successes": 0,
+        "recent_responses": [
+          false
+        ]
+      }
+    ],
+    "duration": [
+      {
+        "value": "1h",
+        "attempts": 0,
+        "successes": 0,
+        "recent_responses": [
+          false
+        ]
+      }
+    ]
+  },
+  "POST /projects/{id}/merge_requests/{merge_request_id}/todo": {
+    "merge_request_iid": [
+      {
+        "value": "1",
+        "attempts": 0,
+        "successes": 0,
+        "recent_responses": [
+          false
+        ]
+      }
+    ]
+  },
+  "POST /projects/{id}/merge_requests/{noteable_id}/notes": {
+    "body": [
+      {
+        "value": "This is a test note",
+        "attempts": 0,
+        "successes": 0,
+        "recent_responses": [
+          false
+        ]
+      },
+      {
+        "value": "This is a test note content",
+        "attempts": 0,
+        "successes": 0,
+        "recent_responses": [
+          false
+        ]
+      }
+    ],
+    "created_at": [
+      {
+        "value": "2024-01-15T10:30:00Z",
+        "attempts": 0,
+        "successes": 0,
+        "recent_responses": [
+          false
+        ]
+      }
+    ]
+  },
+  "GET /projects/{id}/repository/commits/{sha}/statuses": {
+    "all": [
+      {
+        "value": "false",
+        "attempts": 0,
+        "successes": 0,
+        "recent_responses": [
+          false
+        ]
+      }
+    ]
+  },
+  "POST /projects/{id}/snippets/{noteable_id}/notes": {
+    "body": [
+      {
+        "value": "This is a sample note content for review.",
+        "attempts": 0,
+        "successes": 0,
+        "recent_responses": [
+          false
+        ]
+      },
+      {
+        "value": "This is a test note content",
+        "attempts": 0,
+        "successes": 0,
+        "recent_responses": [
+          false
+        ]
+      }
+    ],
+    "created_at": [
+      {
+        "value": "2024-01-15T10:30:00Z",
+        "attempts": 0,
+        "successes": 0,
+        "recent_responses": [
+          false
+        ]
+      }
+    ]
+  },
+  "POST /projects/{id}/triggers": {
+    "description": [
+      {
+        "value": "Create trigger for project",
+        "attempts": 0,
+        "successes": 0,
+        "recent_responses": [
+          false
+        ]
+      },
+      {
+        "value": "Trigger created for automated testing",
+        "attempts": 0,
+        "successes": 0,
+        "recent_responses": [
+          false
+        ]
+      }
+    ],
+    "name": [
+      {
+        "value": "my-trigger-8f3a1c",
+        "attempts": 0,
+        "successes": 0,
+        "recent_responses": [
+          false
+        ]
+      }
+    ]
+  },
+  "POST /user/emails": {
+    "email": [
+      {
+        "value": "john.doe.8472@example.com",
+        "attempts": 0,
+        "successes": 1,
+        "recent_responses": [
+          true
+        ]
+      }
+    ]
+  },
+  "POST /user/keys": {
+    "key": [
+      {
+        "value": "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAINdamAGCsQq31Uv+08lkBzoO4XLz2qYjJa8CGmj3B1Ea test@example.com",
+        "attempts": 0,
+        "successes": 1,
+        "recent_responses": [
+          true
+        ]
+      }
+    ],
+    "title": [
+      {
+        "value": "My Test Key",
+        "attempts": 0,
+        "successes": 1,
+        "recent_responses": [
+          true
+        ]
+      }
+    ]
+  },
+  "POST /users": {
+    "email": [
+      {
+        "value": "alex.rivera.20240607@example.com",
+        "attempts": 0,
+        "successes": 1,
+        "recent_responses": [
+          true
+        ]
+      }
+    ],
+    "password": [
+      {
+        "value": "N7q-vR2_tY8-wZ4",
+        "attempts": 0,
+        "successes": 1,
+        "recent_responses": [
+          true
+        ]
+      }
+    ],
+    "name": [
+      {
+        "value": "Alex Rivera",
+        "attempts": 0,
+        "successes": 1,
+        "recent_responses": [
+          true
+        ]
+      }
+    ],
+    "username": [
+      {
+        "value": "alex_rivera_20240607",
+        "attempts": 0,
+        "successes": 1,
+        "recent_responses": [
+          true
+        ]
+      }
+    ]
+  },
+  "POST /users/{id}/keys": {
+    "key": [
+      {
+        "value": "ssh-rsa AAAAB3NzaC1yc2EAAAADAQABAAABgQDc3Fz9kQ2Xv7mZ1pR4tY6uW8sB0nL5jH2gK9dE3fA1bC7mV6qP4rT8wX2yZ5aN7cV9bM1kD3gF6hJ8lQ0sU2wR4tY7uI9oP1aS3dG5hK8jL0zX2cV4bN6mQ9wE1rT3yU8iO0pA2sD4fG7hJ9kL1zX3cV5bN8mQ0wE2rT4yU6iO8pA1sD3fG6hJ8kL0zX2cV4bN7mQ9wE1rT3yU5iO7pA9sD2fG4hJ6kL8zX1cV3bN5mQ7wE9rT2yU4iO6pA8sD1fG3hJ5kL7zX9cV2bN4mQ6wE8rT1yU3iO5pA7sD9fG2hJ4kL6zX8cV1bN3mQ5wE7rT9yU2iO4pA6sD8fG1hJ3kL5zX7cV9bN2mQ4wE6rT8yU1 user@example.com",
+        "attempts": 0,
+        "successes": 0,
+        "recent_responses": [
+          false
+        ]
+      }
+    ],
+    "title": [
+      {
+        "value": "My SSH Key",
+        "attempts": 0,
+        "successes": 0,
+        "recent_responses": [
+          false
+        ]
+      }
+    ]
+  }
+}

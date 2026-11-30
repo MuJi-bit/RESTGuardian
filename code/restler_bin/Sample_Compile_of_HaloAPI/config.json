@@ -1,0 +1,24 @@
+{
+  "SwaggerSpecFilePath": [
+    "/home/our_scheme_2/swagger/halo_apis.json"
+  ],
+  "GrammarOutputDirectoryPath": "/home/our_scheme_2/restler_bin/restler/Compile",
+  "CustomDictionaryFilePath": "/home/our_scheme_2/restler_bin/Compile/defaultDict.json",
+  "AnnotationFilePath": "/home/our_scheme_2/restler_bin/Compile/restler_annotations.json",
+  "IncludeOptionalParameters": true,
+  "UseHeaderExamples": true,
+  "UsePathExamples": false,
+  "UseQueryExamples": true,
+  "UseBodyExamples": true,
+  "UseAllExamplePayloads": false,
+  "DiscoverExamples": false,
+  "ExamplesDirectory": "",
+  "DataFuzzing": true,
+  "ReadOnlyFuzz": false,
+  "ResolveQueryDependencies": true,
+  "ResolveBodyDependencies": true,
+  "ResolveHeaderDependencies": false,
+  "UseRefreshableToken": true,
+  "AllowGetProducers": false,
+  "TrackFuzzedParameterNames": false
+}

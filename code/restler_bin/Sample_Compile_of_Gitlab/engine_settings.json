@@ -1,0 +1,33 @@
+{
+  "per_resource_settings": {},
+  "max_combinations": 20,
+  "no_tokens_in_logs": false,
+  "user_agent": "Our_Scheme_Fuzzer",
+  "request_throttle_ms": 200,
+  "monitor_port": 8080,
+  "max_request_execution_time": 10,
+  "disable_cert_validation": true,
+  "checkers": {
+    "namespace_rule": {
+      "mode": "normal",
+      "trigger_on_dynamic_objects": true
+    }
+  },
+  "authentication": {
+    "token": {
+      "module": {
+        "file": "/home/CCS_Artifact/restler_bin/Compile_Gitlab/token/get_path.py",
+        "function": "acquire_token"
+      },
+      "token_refresh_interval": 3600
+    }
+  },
+  "target_ip": "127.0.0.1",
+  "target_port": 8080,
+  "host": "127.0.0.1:8080",
+  "no_ssl": true,
+  "custom_checkers": [
+    "/home/CCS_Artifact/restler_bin/engine/checkers/resource_existence_checker.py",
+    "/home/CCS_Artifact/restler_bin/engine/checkers/upload_file_checker.py"
+  ]
+}

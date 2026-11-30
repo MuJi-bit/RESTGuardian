@@ -1,0 +1,24 @@
+{
+  "SwaggerSpecFilePath": [
+    "/home/CCS_Artifact/restler_bin/oas_analyze/Gitlab.json"
+  ],
+  "GrammarOutputDirectoryPath": "/home/CCS_Artifact/restler_bin/Compile_Gitlab",
+  "IncludeOptionalParameters": true,
+  "UseHeaderExamples": true,
+  "UsePathExamples": false,
+  "UseQueryExamples": true,
+  "UseBodyExamples": true,
+  "UseAllExamplePayloads": false,
+  "DiscoverExamples": false,
+  "ExamplesDirectory": "",
+  "DataFuzzing": true,
+  "ReadOnlyFuzz": false,
+  "ResolveQueryDependencies": true,
+  "ResolveBodyDependencies": true,
+  "ResolveHeaderDependencies": false,
+  "UseRefreshableToken": true,
+  "AllowGetProducers": false,
+  "TrackFuzzedParameterNames": false,
+  "CustomDictionaryFilePath": "/home/CCS_Artifact/restler_bin/Compile_Gitlab/defaultDict.json",
+  "AnnotationFilePath": "/home/CCS_Artifact/restler_bin/Compile_Gitlab/restler_annotations.json"
+}

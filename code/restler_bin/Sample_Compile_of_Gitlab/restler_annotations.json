@@ -1,0 +1,3084 @@
+{
+  "x-restler-global-annotations": [
+    {
+      "producer_endpoint": "/groups",
+      "producer_method": "POST",
+      "producer_resource_name": "id",
+      "consumer_param": "id",
+      "consumer_endpoint": "/groups/{id}",
+      "consumer_method": "PUT"
+    },
+    {
+      "producer_endpoint": "/groups",
+      "producer_method": "POST",
+      "producer_resource_name": "id",
+      "consumer_param": "id",
+      "consumer_endpoint": "/groups/{id}",
+      "consumer_method": "GET"
+    },
+    {
+      "producer_endpoint": "/groups",
+      "producer_method": "POST",
+      "producer_resource_name": "id",
+      "consumer_param": "id",
+      "consumer_endpoint": "/groups/{id}",
+      "consumer_method": "DELETE"
+    },
+    {
+      "producer_endpoint": "/groups",
+      "producer_method": "POST",
+      "producer_resource_name": "id",
+      "consumer_param": "id",
+      "consumer_endpoint": "/groups/{id}/access_requests",
+      "consumer_method": "POST"
+    },
+    {
+      "producer_endpoint": "/groups",
+      "producer_method": "POST",
+      "producer_resource_name": "id",
+      "consumer_param": "id",
+      "consumer_endpoint": "/groups/{id}/access_requests",
+      "consumer_method": "GET"
+    },
+    {
+      "producer_endpoint": "/groups",
+      "producer_method": "GET",
+      "producer_resource_name": "id",
+      "consumer_param": "id",
+      "consumer_endpoint": "/groups/{id}/access_requests/{user_id}",
+      "consumer_method": "DELETE"
+    },
+    {
+      "producer_endpoint": "/groups/{id}/access_requests",
+      "producer_method": "GET",
+      "producer_resource_name": "id",
+      "consumer_param": "user_id",
+      "consumer_endpoint": "/groups/{id}/access_requests/{user_id}",
+      "consumer_method": "DELETE"
+    },
+    {
+      "producer_endpoint": "/groups",
+      "producer_method": "POST",
+      "producer_resource_name": "id",
+      "consumer_param": "id",
+      "consumer_endpoint": "/groups/{id}/access_requests/{user_id}/approve",
+      "consumer_method": "PUT"
+    },
+    {
+      "producer_endpoint": "/groups/{id}/access_requests",
+      "producer_method": "GET",
+      "producer_resource_name": "id",
+      "consumer_param": "user_id",
+      "consumer_endpoint": "/groups/{id}/access_requests/{user_id}/approve",
+      "consumer_method": "PUT"
+    },
+    {
+      "producer_endpoint": "/groups",
+      "producer_method": "GET",
+      "producer_resource_name": "id",
+      "consumer_param": "id",
+      "consumer_endpoint": "/groups/{id}/issues",
+      "consumer_method": "GET"
+    },
+    {
+      "producer_endpoint": "/groups",
+      "producer_method": "POST",
+      "producer_resource_name": "id",
+      "consumer_param": "id",
+      "consumer_endpoint": "/groups/{id}/members",
+      "consumer_method": "POST"
+    },
+    {
+      "producer_endpoint": "/groups/{id}/members",
+      "producer_method": "GET",
+      "producer_resource_name": "id",
+      "consumer_param": "user_id",
+      "consumer_endpoint": "/groups/{id}/members",
+      "consumer_method": "POST"
+    },
+    {
+      "producer_endpoint": "/groups",
+      "producer_method": "POST",
+      "producer_resource_name": "id",
+      "consumer_param": "id",
+      "consumer_endpoint": "/groups/{id}/members",
+      "consumer_method": "GET"
+    },
+    {
+      "producer_endpoint": "/groups",
+      "producer_method": "POST",
+      "producer_resource_name": "id",
+      "consumer_param": "id",
+      "consumer_endpoint": "/groups/{id}/members/{user_id}",
+      "consumer_method": "PUT"
+    },
+    {
+      "producer_endpoint": "/groups",
+      "producer_method": "POST",
+      "producer_resource_name": "id",
+      "consumer_param": "id",
+      "consumer_endpoint": "/groups/{id}/members/{user_id}",
+      "consumer_method": "GET"
+    },
+    {
+      "producer_endpoint": "/groups",
+      "producer_method": "POST",
+      "producer_resource_name": "id",
+      "consumer_param": "id",
+      "consumer_endpoint": "/groups/{id}/members/{user_id}",
+      "consumer_method": "DELETE"
+    },
+    {
+      "producer_endpoint": "/groups/{id}/members",
+      "producer_method": "POST",
+      "producer_resource_name": "id",
+      "consumer_param": "user_id",
+      "consumer_endpoint": "/groups/{id}/members/{user_id}",
+      "consumer_method": "DELETE"
+    },
+    {
+      "producer_endpoint": "/groups",
+      "producer_method": "POST",
+      "producer_resource_name": "id",
+      "consumer_param": "id",
+      "consumer_endpoint": "/groups/{id}/notification_settings",
+      "consumer_method": "PUT"
+    },
+    {
+      "producer_endpoint": "/groups",
+      "producer_method": "POST",
+      "producer_resource_name": "id",
+      "consumer_param": "id",
+      "consumer_endpoint": "/groups/{id}/notification_settings",
+      "consumer_method": "GET"
+    },
+    {
+      "producer_endpoint": "/groups",
+      "producer_method": "POST",
+      "producer_resource_name": "id",
+      "consumer_param": "id",
+      "consumer_endpoint": "/groups/{id}/projects",
+      "consumer_method": "GET"
+    },
+    {
+      "producer_endpoint": "/groups",
+      "producer_method": "POST",
+      "producer_resource_name": "id",
+      "consumer_param": "id",
+      "consumer_endpoint": "/groups/{id}/projects/{project_id}",
+      "consumer_method": "POST"
+    },
+    {
+      "producer_endpoint": "/hooks",
+      "producer_method": "POST",
+      "producer_resource_name": "id",
+      "consumer_param": "id",
+      "consumer_endpoint": "/hooks/{id}",
+      "consumer_method": "GET"
+    },
+    {
+      "producer_endpoint": "/hooks",
+      "producer_method": "POST",
+      "producer_resource_name": "id",
+      "consumer_param": "id",
+      "consumer_endpoint": "/hooks/{id}",
+      "consumer_method": "DELETE"
+    },
+    {
+      "producer_endpoint": "/user/keys",
+      "producer_method": "POST",
+      "producer_resource_name": "id",
+      "consumer_param": "id",
+      "consumer_endpoint": "/keys/{id}",
+      "consumer_method": "GET"
+    },
+    {
+      "producer_endpoint": "/licenses",
+      "producer_method": "GET",
+      "producer_resource_name": "name",
+      "consumer_param": "name",
+      "consumer_endpoint": "/licenses/{name}",
+      "consumer_method": "GET"
+    },
+    {
+      "producer_endpoint": "/projects",
+      "producer_method": "GET",
+      "producer_resource_name": "id",
+      "consumer_param": "id",
+      "consumer_endpoint": "/projects/fork/{id}",
+      "consumer_method": "POST"
+    },
+    {
+      "producer_endpoint": "/projects",
+      "producer_method": "POST",
+      "producer_resource_name": "id",
+      "consumer_param": "id",
+      "consumer_endpoint": "/projects/{id}",
+      "consumer_method": "PUT"
+    },
+    {
+      "producer_endpoint": "/projects",
+      "producer_method": "GET",
+      "producer_resource_name": "id",
+      "consumer_param": "id",
+      "consumer_endpoint": "/projects/{id}",
+      "consumer_method": "GET"
+    },
+    {
+      "producer_endpoint": "/projects",
+      "producer_method": "GET",
+      "producer_resource_name": "id",
+      "consumer_param": "id",
+      "consumer_endpoint": "/projects/{id}",
+      "consumer_method": "DELETE"
+    },
+    {
+      "producer_endpoint": "/projects",
+      "producer_method": "POST",
+      "producer_resource_name": "id",
+      "consumer_param": "id",
+      "consumer_endpoint": "/projects/{id}/(ref/{ref}/)trigger/builds",
+      "consumer_method": "POST"
+    },
+    {
+      "producer_endpoint": "/projects/{id}/pipeline",
+      "producer_method": "POST",
+      "producer_resource_name": "ref",
+      "consumer_param": "ref",
+      "consumer_endpoint": "/projects/{id}/(ref/{ref}/)trigger/builds",
+      "consumer_method": "POST"
+    },
+    {
+      "producer_endpoint": "/projects/{id}/triggers",
+      "producer_method": "POST",
+      "producer_resource_name": "token",
+      "consumer_param": "token",
+      "consumer_endpoint": "/projects/{id}/(ref/{ref}/)trigger/builds",
+      "consumer_method": "POST"
+    },
+    {
+      "producer_endpoint": "/projects",
+      "producer_method": "GET",
+      "producer_resource_name": "id",
+      "consumer_param": "id",
+      "consumer_endpoint": "/projects/{id}/access_requests",
+      "consumer_method": "POST"
+    },
+    {
+      "producer_endpoint": "/projects",
+      "producer_method": "POST",
+      "producer_resource_name": "id",
+      "consumer_param": "id",
+      "consumer_endpoint": "/projects/{id}/access_requests",
+      "consumer_method": "GET"
+    },
+    {
+      "producer_endpoint": "/projects",
+      "producer_method": "POST",
+      "producer_resource_name": "id",
+      "consumer_param": "id",
+      "consumer_endpoint": "/projects/{id}/access_requests/{user_id}",
+      "consumer_method": "DELETE"
+    },
+    {
+      "producer_endpoint": "/projects",
+      "producer_method": "POST",
+      "producer_resource_name": "id",
+      "consumer_param": "id",
+      "consumer_endpoint": "/projects/{id}/access_requests/{user_id}/approve",
+      "consumer_method": "PUT"
+    },
+    {
+      "producer_endpoint": "/projects/{id}/access_requests",
+      "producer_method": "POST",
+      "producer_resource_name": "id",
+      "consumer_param": "user_id",
+      "consumer_endpoint": "/projects/{id}/access_requests/{user_id}/approve",
+      "consumer_method": "PUT"
+    },
+    {
+      "producer_endpoint": "/projects",
+      "producer_method": "POST",
+      "producer_resource_name": "id",
+      "consumer_param": "id",
+      "consumer_endpoint": "/projects/{id}/archive",
+      "consumer_method": "POST"
+    },
+    {
+      "producer_endpoint": "/projects",
+      "producer_method": "POST",
+      "producer_resource_name": "id",
+      "consumer_param": "id",
+      "consumer_endpoint": "/projects/{id}/boards",
+      "consumer_method": "GET"
+    },
+    {
+      "producer_endpoint": "/projects",
+      "producer_method": "POST",
+      "producer_resource_name": "id",
+      "consumer_param": "id",
+      "consumer_endpoint": "/projects/{id}/boards/{board_id}/lists",
+      "consumer_method": "POST"
+    },
+    {
+      "producer_endpoint": "/projects",
+      "producer_method": "POST",
+      "producer_resource_name": "id",
+      "consumer_param": "id",
+      "consumer_endpoint": "/projects/{id}/boards/{board_id}/lists",
+      "consumer_method": "GET"
+    },
+    {
+      "producer_endpoint": "/projects",
+      "producer_method": "POST",
+      "producer_resource_name": "id",
+      "consumer_param": "id",
+      "consumer_endpoint": "/projects/{id}/boards/{board_id}/lists/{list_id}",
+      "consumer_method": "PUT"
+    },
+    {
+      "producer_endpoint": "/projects/{id}/boards/{board_id}/lists",
+      "producer_method": "POST",
+      "producer_resource_name": "id",
+      "consumer_param": "list_id",
+      "consumer_endpoint": "/projects/{id}/boards/{board_id}/lists/{list_id}",
+      "consumer_method": "PUT"
+    },
+    {
+      "producer_endpoint": "/projects",
+      "producer_method": "POST",
+      "producer_resource_name": "id",
+      "consumer_param": "id",
+      "consumer_endpoint": "/projects/{id}/boards/{board_id}/lists/{list_id}",
+      "consumer_method": "GET"
+    },
+    {
+      "producer_endpoint": "/projects/{id}/boards/{board_id}/lists",
+      "producer_method": "POST",
+      "producer_resource_name": "id",
+      "consumer_param": "list_id",
+      "consumer_endpoint": "/projects/{id}/boards/{board_id}/lists/{list_id}",
+      "consumer_method": "GET"
+    },
+    {
+      "producer_endpoint": "/projects",
+      "producer_method": "POST",
+      "producer_resource_name": "id",
+      "consumer_param": "id",
+      "consumer_endpoint": "/projects/{id}/boards/{board_id}/lists/{list_id}",
+      "consumer_method": "DELETE"
+    },
+    {
+      "producer_endpoint": "/projects/{id}/boards/{board_id}/lists",
+      "producer_method": "POST",
+      "producer_resource_name": "id",
+      "consumer_param": "list_id",
+      "consumer_endpoint": "/projects/{id}/boards/{board_id}/lists/{list_id}",
+      "consumer_method": "DELETE"
+    },
+    {
+      "producer_endpoint": "/projects",
+      "producer_method": "POST",
+      "producer_resource_name": "id",
+      "consumer_param": "id",
+      "consumer_endpoint": "/projects/{id}/builds",
+      "consumer_method": "GET"
+    },
+    {
+      "producer_endpoint": "/projects",
+      "producer_method": "POST",
+      "producer_resource_name": "id",
+      "consumer_param": "id",
+      "consumer_endpoint": "/projects/{id}/builds/artifacts/{ref_name}/download",
+      "consumer_method": "GET"
+    },
+    {
+      "producer_endpoint": "/projects",
+      "producer_method": "POST",
+      "producer_resource_name": "id",
+      "consumer_param": "id",
+      "consumer_endpoint": "/projects/{id}/builds/{build_id}",
+      "consumer_method": "GET"
+    },
+    {
+      "producer_endpoint": "/projects",
+      "producer_method": "POST",
+      "producer_resource_name": "id",
+      "consumer_param": "id",
+      "consumer_endpoint": "/projects/{id}/builds/{build_id}/artifacts",
+      "consumer_method": "GET"
+    },
+    {
+      "producer_endpoint": "/projects",
+      "producer_method": "POST",
+      "producer_resource_name": "id",
+      "consumer_param": "id",
+      "consumer_endpoint": "/projects/{id}/builds/{build_id}/artifacts/keep",
+      "consumer_method": "POST"
+    },
+    {
+      "producer_endpoint": "/projects/{id}/(ref/{ref}/)trigger/builds",
+      "producer_method": "POST",
+      "producer_resource_name": "id",
+      "consumer_param": "build_id",
+      "consumer_endpoint": "/projects/{id}/builds/{build_id}/artifacts/keep",
+      "consumer_method": "POST"
+    },
+    {
+      "producer_endpoint": "/projects",
+      "producer_method": "GET",
+      "producer_resource_name": "id",
+      "consumer_param": "id",
+      "consumer_endpoint": "/projects/{id}/builds/{build_id}/cancel",
+      "consumer_method": "POST"
+    },
+    {
+      "producer_endpoint": "/projects",
+      "producer_method": "POST",
+      "producer_resource_name": "id",
+      "consumer_param": "id",
+      "consumer_endpoint": "/projects/{id}/builds/{build_id}/erase",
+      "consumer_method": "POST"
+    },
+    {
+      "producer_endpoint": "/projects",
+      "producer_method": "POST",
+      "producer_resource_name": "id",
+      "consumer_param": "id",
+      "consumer_endpoint": "/projects/{id}/builds/{build_id}/play",
+      "consumer_method": "POST"
+    },
+    {
+      "producer_endpoint": "/projects",
+      "producer_method": "POST",
+      "producer_resource_name": "id",
+      "consumer_param": "id",
+      "consumer_endpoint": "/projects/{id}/builds/{build_id}/retry",
+      "consumer_method": "POST"
+    },
+    {
+      "producer_endpoint": "/projects",
+      "producer_method": "POST",
+      "producer_resource_name": "id",
+      "consumer_param": "id",
+      "consumer_endpoint": "/projects/{id}/builds/{build_id}/trace",
+      "consumer_method": "GET"
+    },
+    {
+      "producer_endpoint": "/projects",
+      "producer_method": "POST",
+      "producer_resource_name": "id",
+      "consumer_param": "id",
+      "consumer_endpoint": "/projects/{id}/deploy_keys",
+      "consumer_method": "POST"
+    },
+    {
+      "producer_endpoint": "/projects",
+      "producer_method": "GET",
+      "producer_resource_name": "id",
+      "consumer_param": "id",
+      "consumer_endpoint": "/projects/{id}/deploy_keys",
+      "consumer_method": "GET"
+    },
+    {
+      "producer_endpoint": "/projects",
+      "producer_method": "POST",
+      "producer_resource_name": "id",
+      "consumer_param": "id",
+      "consumer_endpoint": "/projects/{id}/deploy_keys/{key_id}",
+      "consumer_method": "GET"
+    },
+    {
+      "producer_endpoint": "/projects/{id}/deploy_keys",
+      "producer_method": "POST",
+      "producer_resource_name": "id",
+      "consumer_param": "key_id",
+      "consumer_endpoint": "/projects/{id}/deploy_keys/{key_id}",
+      "consumer_method": "GET"
+    },
+    {
+      "producer_endpoint": "/projects",
+      "producer_method": "POST",
+      "producer_resource_name": "id",
+      "consumer_param": "id",
+      "consumer_endpoint": "/projects/{id}/deploy_keys/{key_id}",
+      "consumer_method": "DELETE"
+    },
+    {
+      "producer_endpoint": "/projects/{id}/deploy_keys",
+      "producer_method": "POST",
+      "producer_resource_name": "id",
+      "consumer_param": "key_id",
+      "consumer_endpoint": "/projects/{id}/deploy_keys/{key_id}",
+      "consumer_method": "DELETE"
+    },
+    {
+      "producer_endpoint": "/projects",
+      "producer_method": "POST",
+      "producer_resource_name": "id",
+      "consumer_param": "id",
+      "consumer_endpoint": "/projects/{id}/deploy_keys/{key_id}/disable",
+      "consumer_method": "DELETE"
+    },
+    {
+      "producer_endpoint": "/projects/{id}/deploy_keys",
+      "producer_method": "POST",
+      "producer_resource_name": "id",
+      "consumer_param": "key_id",
+      "consumer_endpoint": "/projects/{id}/deploy_keys/{key_id}/disable",
+      "consumer_method": "DELETE"
+    },
+    {
+      "producer_endpoint": "/projects",
+      "producer_method": "POST",
+      "producer_resource_name": "id",
+      "consumer_param": "id",
+      "consumer_endpoint": "/projects/{id}/deploy_keys/{key_id}/enable",
+      "consumer_method": "POST"
+    },
+    {
+      "producer_endpoint": "/projects/{id}/deploy_keys",
+      "producer_method": "POST",
+      "producer_resource_name": "id",
+      "consumer_param": "key_id",
+      "consumer_endpoint": "/projects/{id}/deploy_keys/{key_id}/enable",
+      "consumer_method": "POST"
+    },
+    {
+      "producer_endpoint": "/projects",
+      "producer_method": "POST",
+      "producer_resource_name": "id",
+      "consumer_param": "id",
+      "consumer_endpoint": "/projects/{id}/deployments",
+      "consumer_method": "GET"
+    },
+    {
+      "producer_endpoint": "/projects",
+      "producer_method": "POST",
+      "producer_resource_name": "id",
+      "consumer_param": "id",
+      "consumer_endpoint": "/projects/{id}/deployments/{deployment_id}",
+      "consumer_method": "GET"
+    },
+    {
+      "producer_endpoint": "/projects/{id}/deploy_keys",
+      "producer_method": "POST",
+      "producer_resource_name": "id",
+      "consumer_param": "deployment_id",
+      "consumer_endpoint": "/projects/{id}/deployments/{deployment_id}",
+      "consumer_method": "GET"
+    },
+    {
+      "producer_endpoint": "/projects",
+      "producer_method": "POST",
+      "producer_resource_name": "id",
+      "consumer_param": "id",
+      "consumer_endpoint": "/projects/{id}/environments",
+      "consumer_method": "POST"
+    },
+    {
+      "producer_endpoint": "/projects",
+      "producer_method": "POST",
+      "producer_resource_name": "id",
+      "consumer_param": "id",
+      "consumer_endpoint": "/projects/{id}/environments",
+      "consumer_method": "GET"
+    },
+    {
+      "producer_endpoint": "/projects",
+      "producer_method": "POST",
+      "producer_resource_name": "id",
+      "consumer_param": "id",
+      "consumer_endpoint": "/projects/{id}/environments/{environment_id}",
+      "consumer_method": "PUT"
+    },
+    {
+      "producer_endpoint": "/projects/{id}/environments",
+      "producer_method": "POST",
+      "producer_resource_name": "id",
+      "consumer_param": "environment_id",
+      "consumer_endpoint": "/projects/{id}/environments/{environment_id}",
+      "consumer_method": "PUT"
+    },
+    {
+      "producer_endpoint": "/projects",
+      "producer_method": "POST",
+      "producer_resource_name": "id",
+      "consumer_param": "id",
+      "consumer_endpoint": "/projects/{id}/environments/{environment_id}",
+      "consumer_method": "DELETE"
+    },
+    {
+      "producer_endpoint": "/projects/{id}/environments",
+      "producer_method": "POST",
+      "producer_resource_name": "id",
+      "consumer_param": "environment_id",
+      "consumer_endpoint": "/projects/{id}/environments/{environment_id}",
+      "consumer_method": "DELETE"
+    },
+    {
+      "producer_endpoint": "/projects",
+      "producer_method": "POST",
+      "producer_resource_name": "id",
+      "consumer_param": "id",
+      "consumer_endpoint": "/projects/{id}/events",
+      "consumer_method": "GET"
+    },
+    {
+      "producer_endpoint": "/projects",
+      "producer_method": "POST",
+      "producer_resource_name": "id",
+      "consumer_param": "id",
+      "consumer_endpoint": "/projects/{id}/fork",
+      "consumer_method": "DELETE"
+    },
+    {
+      "producer_endpoint": "/projects",
+      "producer_method": "POST",
+      "producer_resource_name": "id",
+      "consumer_param": "id",
+      "consumer_endpoint": "/projects/{id}/fork/{forked_from_id}",
+      "consumer_method": "POST"
+    },
+    {
+      "producer_endpoint": "/projects/{id}",
+      "producer_method": "PUT",
+      "producer_resource_name": "id",
+      "consumer_param": "forked_from_id",
+      "consumer_endpoint": "/projects/{id}/fork/{forked_from_id}",
+      "consumer_method": "POST"
+    },
+    {
+      "producer_endpoint": "/projects",
+      "producer_method": "POST",
+      "producer_resource_name": "id",
+      "consumer_param": "id",
+      "consumer_endpoint": "/projects/{id}/hooks",
+      "consumer_method": "POST"
+    },
+    {
+      "producer_endpoint": "/projects",
+      "producer_method": "POST",
+      "producer_resource_name": "id",
+      "consumer_param": "id",
+      "consumer_endpoint": "/projects/{id}/hooks",
+      "consumer_method": "GET"
+    },
+    {
+      "producer_endpoint": "/projects",
+      "producer_method": "POST",
+      "producer_resource_name": "id",
+      "consumer_param": "id",
+      "consumer_endpoint": "/projects/{id}/hooks/{hook_id}",
+      "consumer_method": "PUT"
+    },
+    {
+      "producer_endpoint": "/projects/{id}/hooks",
+      "producer_method": "POST",
+      "producer_resource_name": "id",
+      "consumer_param": "hook_id",
+      "consumer_endpoint": "/projects/{id}/hooks/{hook_id}",
+      "consumer_method": "PUT"
+    },
+    {
+      "producer_endpoint": "/projects",
+      "producer_method": "POST",
+      "producer_resource_name": "id",
+      "consumer_param": "id",
+      "consumer_endpoint": "/projects/{id}/hooks/{hook_id}",
+      "consumer_method": "GET"
+    },
+    {
+      "producer_endpoint": "/projects/{id}/hooks",
+      "producer_method": "POST",
+      "producer_resource_name": "id",
+      "consumer_param": "hook_id",
+      "consumer_endpoint": "/projects/{id}/hooks/{hook_id}",
+      "consumer_method": "GET"
+    },
+    {
+      "producer_endpoint": "/projects",
+      "producer_method": "POST",
+      "producer_resource_name": "id",
+      "consumer_param": "id",
+      "consumer_endpoint": "/projects/{id}/hooks/{hook_id}",
+      "consumer_method": "DELETE"
+    },
+    {
+      "producer_endpoint": "/projects/{id}/hooks",
+      "producer_method": "POST",
+      "producer_resource_name": "id",
+      "consumer_param": "hook_id",
+      "consumer_endpoint": "/projects/{id}/hooks/{hook_id}",
+      "consumer_method": "DELETE"
+    },
+    {
+      "producer_endpoint": "/projects",
+      "producer_method": "POST",
+      "producer_resource_name": "id",
+      "consumer_param": "id",
+      "consumer_endpoint": "/projects/{id}/issues",
+      "consumer_method": "POST"
+    },
+    {
+      "producer_endpoint": "/projects",
+      "producer_method": "GET",
+      "producer_resource_name": "id",
+      "consumer_param": "id",
+      "consumer_endpoint": "/projects/{id}/issues",
+      "consumer_method": "GET"
+    },
+    {
+      "producer_endpoint": "/projects",
+      "producer_method": "POST",
+      "producer_resource_name": "id",
+      "consumer_param": "id",
+      "consumer_endpoint": "/projects/{id}/issues/{issue_id}",
+      "consumer_method": "PUT"
+    },
+    {
+      "producer_endpoint": "/projects",
+      "producer_method": "POST",
+      "producer_resource_name": "id",
+      "consumer_param": "id",
+      "consumer_endpoint": "/projects/{id}/issues/{issue_id}",
+      "consumer_method": "GET"
+    },
+    {
+      "producer_endpoint": "/projects",
+      "producer_method": "POST",
+      "producer_resource_name": "id",
+      "consumer_param": "id",
+      "consumer_endpoint": "/projects/{id}/issues/{issue_id}",
+      "consumer_method": "DELETE"
+    },
+    {
+      "producer_endpoint": "/projects",
+      "producer_method": "GET",
+      "producer_resource_name": "id",
+      "consumer_param": "id",
+      "consumer_endpoint": "/projects/{id}/issues/{issue_id}/add_spent_time",
+      "consumer_method": "POST"
+    },
+    {
+      "producer_endpoint": "/projects",
+      "producer_method": "GET",
+      "producer_resource_name": "id",
+      "consumer_param": "id",
+      "consumer_endpoint": "/projects/{id}/issues/{issue_id}/award_emoji",
+      "consumer_method": "POST"
+    },
+    {
+      "producer_endpoint": "/projects",
+      "producer_method": "GET",
+      "producer_resource_name": "id",
+      "consumer_param": "id",
+      "consumer_endpoint": "/projects/{id}/issues/{issue_id}/award_emoji",
+      "consumer_method": "GET"
+    },
+    {
+      "producer_endpoint": "/projects/{id}/issues/{issue_id}/award_emoji",
+      "producer_method": "POST",
+      "producer_resource_name": "id",
+      "consumer_param": "award_id",
+      "consumer_endpoint": "/projects/{id}/issues/{issue_id}/award_emoji/{award_id}",
+      "consumer_method": "GET"
+    },
+    {
+      "producer_endpoint": "/projects",
+      "producer_method": "POST",
+      "producer_resource_name": "id",
+      "consumer_param": "id",
+      "consumer_endpoint": "/projects/{id}/issues/{issue_id}/award_emoji/{award_id}",
+      "consumer_method": "GET"
+    },
+    {
+      "producer_endpoint": "/projects/{id}/issues/{issue_id}/award_emoji",
+      "producer_method": "POST",
+      "producer_resource_name": "id",
+      "consumer_param": "award_id",
+      "consumer_endpoint": "/projects/{id}/issues/{issue_id}/award_emoji/{award_id}",
+      "consumer_method": "DELETE"
+    },
+    {
+      "producer_endpoint": "/projects",
+      "producer_method": "POST",
+      "producer_resource_name": "id",
+      "consumer_param": "id",
+      "consumer_endpoint": "/projects/{id}/issues/{issue_id}/award_emoji/{award_id}",
+      "consumer_method": "DELETE"
+    },
+    {
+      "producer_endpoint": "/projects",
+      "producer_method": "POST",
+      "producer_resource_name": "id",
+      "consumer_param": "id",
+      "consumer_endpoint": "/projects/{id}/issues/{issue_id}/move",
+      "consumer_method": "POST"
+    },
+    {
+      "producer_endpoint": "/projects",
+      "producer_method": "POST",
+      "producer_resource_name": "id",
+      "consumer_param": "to_project_id",
+      "consumer_endpoint": "/projects/{id}/issues/{issue_id}/move",
+      "consumer_method": "POST"
+    },
+    {
+      "producer_endpoint": "/projects",
+      "producer_method": "GET",
+      "producer_resource_name": "id",
+      "consumer_param": "id",
+      "consumer_endpoint": "/projects/{id}/issues/{issue_id}/notes/{note_id}/award_emoji",
+      "consumer_method": "POST"
+    },
+    {
+      "producer_endpoint": "/projects/{id}/issues/{noteable_id}/notes/{note_id}",
+      "producer_method": "PUT",
+      "producer_resource_name": "id",
+      "consumer_param": "issue_id",
+      "consumer_endpoint": "/projects/{id}/issues/{issue_id}/notes/{note_id}/award_emoji",
+      "consumer_method": "POST"
+    },
+    {
+      "producer_endpoint": "/projects",
+      "producer_method": "POST",
+      "producer_resource_name": "id",
+      "consumer_param": "id",
+      "consumer_endpoint": "/projects/{id}/issues/{issue_id}/notes/{note_id}/award_emoji",
+      "consumer_method": "GET"
+    },
+    {
+      "producer_endpoint": "/projects/{id}/issues/{noteable_id}/notes/{note_id}",
+      "producer_method": "PUT",
+      "producer_resource_name": "id",
+      "consumer_param": "issue_id",
+      "consumer_endpoint": "/projects/{id}/issues/{issue_id}/notes/{note_id}/award_emoji",
+      "consumer_method": "GET"
+    },
+    {
+      "producer_endpoint": "/projects/{id}/issues/{issue_id}/notes/{note_id}/award_emoji",
+      "producer_method": "POST",
+      "producer_resource_name": "id",
+      "consumer_param": "award_id",
+      "consumer_endpoint": "/projects/{id}/issues/{issue_id}/notes/{note_id}/award_emoji/{award_id}",
+      "consumer_method": "GET"
+    },
+    {
+      "producer_endpoint": "/projects",
+      "producer_method": "POST",
+      "producer_resource_name": "id",
+      "consumer_param": "id",
+      "consumer_endpoint": "/projects/{id}/issues/{issue_id}/notes/{note_id}/award_emoji/{award_id}",
+      "consumer_method": "GET"
+    },
+    {
+      "producer_endpoint": "/projects/{id}/issues/{issue_id}/notes/{note_id}/award_emoji",
+      "producer_method": "POST",
+      "producer_resource_name": "id",
+      "consumer_param": "award_id",
+      "consumer_endpoint": "/projects/{id}/issues/{issue_id}/notes/{note_id}/award_emoji/{award_id}",
+      "consumer_method": "DELETE"
+    },
+    {
+      "producer_endpoint": "/projects",
+      "producer_method": "POST",
+      "producer_resource_name": "id",
+      "consumer_param": "id",
+      "consumer_endpoint": "/projects/{id}/issues/{issue_id}/notes/{note_id}/award_emoji/{award_id}",
+      "consumer_method": "DELETE"
+    },
+    {
+      "producer_endpoint": "/projects",
+      "producer_method": "POST",
+      "producer_resource_name": "id",
+      "consumer_param": "id",
+      "consumer_endpoint": "/projects/{id}/issues/{issue_id}/reset_spent_time",
+      "consumer_method": "POST"
+    },
+    {
+      "producer_endpoint": "/projects",
+      "producer_method": "POST",
+      "producer_resource_name": "id",
+      "consumer_param": "id",
+      "consumer_endpoint": "/projects/{id}/issues/{issue_id}/reset_time_estimate",
+      "consumer_method": "POST"
+    },
+    {
+      "producer_endpoint": "/projects",
+      "producer_method": "POST",
+      "producer_resource_name": "id",
+      "consumer_param": "id",
+      "consumer_endpoint": "/projects/{id}/issues/{issue_id}/time_estimate",
+      "consumer_method": "POST"
+    },
+    {
+      "producer_endpoint": "/projects",
+      "producer_method": "POST",
+      "producer_resource_name": "id",
+      "consumer_param": "id",
+      "consumer_endpoint": "/projects/{id}/issues/{issue_id}/time_stats",
+      "consumer_method": "GET"
+    },
+    {
+      "producer_endpoint": "/projects",
+      "producer_method": "GET",
+      "producer_resource_name": "id",
+      "consumer_param": "id",
+      "consumer_endpoint": "/projects/{id}/issues/{issue_id}/todo",
+      "consumer_method": "POST"
+    },
+    {
+      "producer_endpoint": "/projects",
+      "producer_method": "POST",
+      "producer_resource_name": "id",
+      "consumer_param": "id",
+      "consumer_endpoint": "/projects/{id}/issues/{noteable_id}/notes",
+      "consumer_method": "POST"
+    },
+    {
+      "producer_endpoint": "/projects",
+      "producer_method": "POST",
+      "producer_resource_name": "id",
+      "consumer_param": "id",
+      "consumer_endpoint": "/projects/{id}/issues/{noteable_id}/notes",
+      "consumer_method": "GET"
+    },
+    {
+      "producer_endpoint": "/projects",
+      "producer_method": "POST",
+      "producer_resource_name": "id",
+      "consumer_param": "id",
+      "consumer_endpoint": "/projects/{id}/issues/{noteable_id}/notes/{note_id}",
+      "consumer_method": "PUT"
+    },
+    {
+      "producer_endpoint": "/projects",
+      "producer_method": "POST",
+      "producer_resource_name": "id",
+      "consumer_param": "id",
+      "consumer_endpoint": "/projects/{id}/issues/{noteable_id}/notes/{note_id}",
+      "consumer_method": "GET"
+    },
+    {
+      "producer_endpoint": "/projects",
+      "producer_method": "GET",
+      "producer_resource_name": "id",
+      "consumer_param": "id",
+      "consumer_endpoint": "/projects/{id}/issues/{noteable_id}/notes/{note_id}",
+      "consumer_method": "DELETE"
+    },
+    {
+      "producer_endpoint": "/projects",
+      "producer_method": "POST",
+      "producer_resource_name": "id",
+      "consumer_param": "id",
+      "consumer_endpoint": "/projects/{id}/issues/{subscribable_id}/subscription",
+      "consumer_method": "POST"
+    },
+    {
+      "producer_endpoint": "/projects/{id}/issues",
+      "producer_method": "POST",
+      "producer_resource_name": "id",
+      "consumer_param": "subscribable_id",
+      "consumer_endpoint": "/projects/{id}/issues/{subscribable_id}/subscription",
+      "consumer_method": "POST"
+    },
+    {
+      "producer_endpoint": "/projects",
+      "producer_method": "POST",
+      "producer_resource_name": "id",
+      "consumer_param": "id",
+      "consumer_endpoint": "/projects/{id}/issues/{subscribable_id}/subscription",
+      "consumer_method": "DELETE"
+    },
+    {
+      "producer_endpoint": "/projects/{id}/issues",
+      "producer_method": "POST",
+      "producer_resource_name": "id",
+      "consumer_param": "subscribable_id",
+      "consumer_endpoint": "/projects/{id}/issues/{subscribable_id}/subscription",
+      "consumer_method": "DELETE"
+    },
+    {
+      "producer_endpoint": "/projects",
+      "producer_method": "POST",
+      "producer_resource_name": "id",
+      "consumer_param": "id",
+      "consumer_endpoint": "/projects/{id}/keys",
+      "consumer_method": "POST"
+    },
+    {
+      "producer_endpoint": "/projects",
+      "producer_method": "POST",
+      "producer_resource_name": "id",
+      "consumer_param": "id",
+      "consumer_endpoint": "/projects/{id}/keys",
+      "consumer_method": "GET"
+    },
+    {
+      "producer_endpoint": "/projects",
+      "producer_method": "POST",
+      "producer_resource_name": "id",
+      "consumer_param": "id",
+      "consumer_endpoint": "/projects/{id}/keys/{key_id}",
+      "consumer_method": "GET"
+    },
+    {
+      "producer_endpoint": "/projects/{id}/keys",
+      "producer_method": "POST",
+      "producer_resource_name": "id",
+      "consumer_param": "key_id",
+      "consumer_endpoint": "/projects/{id}/keys/{key_id}",
+      "consumer_method": "GET"
+    },
+    {
+      "producer_endpoint": "/projects",
+      "producer_method": "POST",
+      "producer_resource_name": "id",
+      "consumer_param": "id",
+      "consumer_endpoint": "/projects/{id}/keys/{key_id}",
+      "consumer_method": "DELETE"
+    },
+    {
+      "producer_endpoint": "/projects/{id}/keys",
+      "producer_method": "POST",
+      "producer_resource_name": "id",
+      "consumer_param": "key_id",
+      "consumer_endpoint": "/projects/{id}/keys/{key_id}",
+      "consumer_method": "DELETE"
+    },
+    {
+      "producer_endpoint": "/projects",
+      "producer_method": "POST",
+      "producer_resource_name": "id",
+      "consumer_param": "id",
+      "consumer_endpoint": "/projects/{id}/keys/{key_id}/disable",
+      "consumer_method": "DELETE"
+    },
+    {
+      "producer_endpoint": "/projects/{id}/keys",
+      "producer_method": "POST",
+      "producer_resource_name": "id",
+      "consumer_param": "key_id",
+      "consumer_endpoint": "/projects/{id}/keys/{key_id}/disable",
+      "consumer_method": "DELETE"
+    },
+    {
+      "producer_endpoint": "/projects",
+      "producer_method": "POST",
+      "producer_resource_name": "id",
+      "consumer_param": "id",
+      "consumer_endpoint": "/projects/{id}/keys/{key_id}/enable",
+      "consumer_method": "POST"
+    },
+    {
+      "producer_endpoint": "/projects/{id}/keys",
+      "producer_method": "POST",
+      "producer_resource_name": "id",
+      "consumer_param": "key_id",
+      "consumer_endpoint": "/projects/{id}/keys/{key_id}/enable",
+      "consumer_method": "POST"
+    },
+    {
+      "producer_endpoint": "/projects",
+      "producer_method": "POST",
+      "producer_resource_name": "id",
+      "consumer_param": "id",
+      "consumer_endpoint": "/projects/{id}/labels",
+      "consumer_method": "POST"
+    },
+    {
+      "producer_endpoint": "/projects",
+      "producer_method": "GET",
+      "producer_resource_name": "id",
+      "consumer_param": "id",
+      "consumer_endpoint": "/projects/{id}/labels",
+      "consumer_method": "PUT"
+    },
+    {
+      "producer_endpoint": "/projects/{id}/labels",
+      "producer_method": "POST",
+      "producer_resource_name": "name",
+      "consumer_param": "name",
+      "consumer_endpoint": "/projects/{id}/labels",
+      "consumer_method": "PUT"
+    },
+    {
+      "producer_endpoint": "/projects",
+      "producer_method": "POST",
+      "producer_resource_name": "id",
+      "consumer_param": "id",
+      "consumer_endpoint": "/projects/{id}/labels",
+      "consumer_method": "GET"
+    },
+    {
+      "producer_endpoint": "/projects",
+      "producer_method": "GET",
+      "producer_resource_name": "id",
+      "consumer_param": "id",
+      "consumer_endpoint": "/projects/{id}/labels",
+      "consumer_method": "DELETE"
+    },
+    {
+      "producer_endpoint": "/projects/{id}/labels",
+      "producer_method": "POST",
+      "producer_resource_name": "name",
+      "consumer_param": "name",
+      "consumer_endpoint": "/projects/{id}/labels",
+      "consumer_method": "DELETE"
+    },
+    {
+      "producer_endpoint": "/projects",
+      "producer_method": "POST",
+      "producer_resource_name": "id",
+      "consumer_param": "id",
+      "consumer_endpoint": "/projects/{id}/labels/{subscribable_id}/subscription",
+      "consumer_method": "POST"
+    },
+    {
+      "producer_endpoint": "/projects/{id}/labels",
+      "producer_method": "POST",
+      "producer_resource_name": "id",
+      "consumer_param": "subscribable_id",
+      "consumer_endpoint": "/projects/{id}/labels/{subscribable_id}/subscription",
+      "consumer_method": "POST"
+    },
+    {
+      "producer_endpoint": "/projects",
+      "producer_method": "POST",
+      "producer_resource_name": "id",
+      "consumer_param": "id",
+      "consumer_endpoint": "/projects/{id}/labels/{subscribable_id}/subscription",
+      "consumer_method": "DELETE"
+    },
+    {
+      "producer_endpoint": "/projects/{id}/labels",
+      "producer_method": "POST",
+      "producer_resource_name": "id",
+      "consumer_param": "subscribable_id",
+      "consumer_endpoint": "/projects/{id}/labels/{subscribable_id}/subscription",
+      "consumer_method": "DELETE"
+    },
+    {
+      "producer_endpoint": "/projects",
+      "producer_method": "POST",
+      "producer_resource_name": "id",
+      "consumer_param": "id",
+      "consumer_endpoint": "/projects/{id}/members",
+      "consumer_method": "POST"
+    },
+    {
+      "producer_endpoint": "/projects",
+      "producer_method": "POST",
+      "producer_resource_name": "id",
+      "consumer_param": "id",
+      "consumer_endpoint": "/projects/{id}/members",
+      "consumer_method": "GET"
+    },
+    {
+      "producer_endpoint": "/projects",
+      "producer_method": "POST",
+      "producer_resource_name": "id",
+      "consumer_param": "id",
+      "consumer_endpoint": "/projects/{id}/members/{user_id}",
+      "consumer_method": "PUT"
+    },
+    {
+      "producer_endpoint": "/projects/{id}/members",
+      "producer_method": "POST",
+      "producer_resource_name": "id",
+      "consumer_param": "user_id",
+      "consumer_endpoint": "/projects/{id}/members/{user_id}",
+      "consumer_method": "PUT"
+    },
+    {
+      "producer_endpoint": "/projects",
+      "producer_method": "GET",
+      "producer_resource_name": "id",
+      "consumer_param": "id",
+      "consumer_endpoint": "/projects/{id}/members/{user_id}",
+      "consumer_method": "GET"
+    },
+    {
+      "producer_endpoint": "/projects/{id}/members",
+      "producer_method": "POST",
+      "producer_resource_name": "id",
+      "consumer_param": "user_id",
+      "consumer_endpoint": "/projects/{id}/members/{user_id}",
+      "consumer_method": "GET"
+    },
+    {
+      "producer_endpoint": "/projects",
+      "producer_method": "POST",
+      "producer_resource_name": "id",
+      "consumer_param": "id",
+      "consumer_endpoint": "/projects/{id}/members/{user_id}",
+      "consumer_method": "DELETE"
+    },
+    {
+      "producer_endpoint": "/projects",
+      "producer_method": "POST",
+      "producer_resource_name": "id",
+      "consumer_param": "id",
+      "consumer_endpoint": "/projects/{id}/merge_request/{merge_request_id}",
+      "consumer_method": "PUT"
+    },
+    {
+      "producer_endpoint": "/projects",
+      "producer_method": "POST",
+      "producer_resource_name": "id",
+      "consumer_param": "id",
+      "consumer_endpoint": "/projects/{id}/merge_request/{merge_request_id}",
+      "consumer_method": "GET"
+    },
+    {
+      "producer_endpoint": "/projects",
+      "producer_method": "POST",
+      "producer_resource_name": "id",
+      "consumer_param": "id",
+      "consumer_endpoint": "/projects/{id}/merge_request/{merge_request_id}/cancel_merge_when_build_succeeds",
+      "consumer_method": "POST"
+    },
+    {
+      "producer_endpoint": "/projects",
+      "producer_method": "POST",
+      "producer_resource_name": "id",
+      "consumer_param": "id",
+      "consumer_endpoint": "/projects/{id}/merge_request/{merge_request_id}/changes",
+      "consumer_method": "GET"
+    },
+    {
+      "producer_endpoint": "/projects",
+      "producer_method": "POST",
+      "producer_resource_name": "id",
+      "consumer_param": "id",
+      "consumer_endpoint": "/projects/{id}/merge_request/{merge_request_id}/closes_issues",
+      "consumer_method": "GET"
+    },
+    {
+      "producer_endpoint": "/projects",
+      "producer_method": "POST",
+      "producer_resource_name": "id",
+      "consumer_param": "id",
+      "consumer_endpoint": "/projects/{id}/merge_request/{merge_request_id}/comments",
+      "consumer_method": "POST"
+    },
+    {
+      "producer_endpoint": "/projects",
+      "producer_method": "POST",
+      "producer_resource_name": "id",
+      "consumer_param": "id",
+      "consumer_endpoint": "/projects/{id}/merge_request/{merge_request_id}/comments",
+      "consumer_method": "GET"
+    },
+    {
+      "producer_endpoint": "/projects",
+      "producer_method": "POST",
+      "producer_resource_name": "id",
+      "consumer_param": "id",
+      "consumer_endpoint": "/projects/{id}/merge_request/{merge_request_id}/commits",
+      "consumer_method": "GET"
+    },
+    {
+      "producer_endpoint": "/projects",
+      "producer_method": "POST",
+      "producer_resource_name": "id",
+      "consumer_param": "id",
+      "consumer_endpoint": "/projects/{id}/merge_request/{merge_request_id}/merge",
+      "consumer_method": "PUT"
+    },
+    {
+      "producer_endpoint": "/projects",
+      "producer_method": "POST",
+      "producer_resource_name": "id",
+      "consumer_param": "id",
+      "consumer_endpoint": "/projects/{id}/merge_request/{subscribable_id}/subscription",
+      "consumer_method": "POST"
+    },
+    {
+      "producer_endpoint": "/projects/{id}/merge_request/{merge_request_id}",
+      "producer_method": "PUT",
+      "producer_resource_name": "id",
+      "consumer_param": "subscribable_id",
+      "consumer_endpoint": "/projects/{id}/merge_request/{subscribable_id}/subscription",
+      "consumer_method": "POST"
+    },
+    {
+      "producer_endpoint": "/projects",
+      "producer_method": "POST",
+      "producer_resource_name": "id",
+      "consumer_param": "id",
+      "consumer_endpoint": "/projects/{id}/merge_request/{subscribable_id}/subscription",
+      "consumer_method": "DELETE"
+    },
+    {
+      "producer_endpoint": "/projects/{id}/merge_request/{merge_request_id}",
+      "producer_method": "PUT",
+      "producer_resource_name": "id",
+      "consumer_param": "subscribable_id",
+      "consumer_endpoint": "/projects/{id}/merge_request/{subscribable_id}/subscription",
+      "consumer_method": "DELETE"
+    },
+    {
+      "producer_endpoint": "/projects",
+      "producer_method": "POST",
+      "producer_resource_name": "id",
+      "consumer_param": "id",
+      "consumer_endpoint": "/projects/{id}/merge_requests",
+      "consumer_method": "POST"
+    },
+    {
+      "producer_endpoint": "/projects",
+      "producer_method": "POST",
+      "producer_resource_name": "id",
+      "consumer_param": "id",
+      "consumer_endpoint": "/projects/{id}/merge_requests",
+      "consumer_method": "GET"
+    },
+    {
+      "producer_endpoint": "/projects",
+      "producer_method": "POST",
+      "producer_resource_name": "id",
+      "consumer_param": "id",
+      "consumer_endpoint": "/projects/{id}/merge_requests/{merge_request_id}",
+      "consumer_method": "PUT"
+    },
+    {
+      "producer_endpoint": "/projects",
+      "producer_method": "POST",
+      "producer_resource_name": "id",
+      "consumer_param": "id",
+      "consumer_endpoint": "/projects/{id}/merge_requests/{merge_request_id}",
+      "consumer_method": "GET"
+    },
+    {
+      "producer_endpoint": "/projects",
+      "producer_method": "POST",
+      "producer_resource_name": "id",
+      "consumer_param": "id",
+      "consumer_endpoint": "/projects/{id}/merge_requests/{merge_request_id}",
+      "consumer_method": "DELETE"
+    },
+    {
+      "producer_endpoint": "/projects",
+      "producer_method": "POST",
+      "producer_resource_name": "id",
+      "consumer_param": "id",
+      "consumer_endpoint": "/projects/{id}/merge_requests/{merge_request_id}/add_spent_time",
+      "consumer_method": "POST"
+    },
+    {
+      "producer_endpoint": "/projects",
+      "producer_method": "POST",
+      "producer_resource_name": "id",
+      "consumer_param": "id",
+      "consumer_endpoint": "/projects/{id}/merge_requests/{merge_request_id}/award_emoji",
+      "consumer_method": "POST"
+    },
+    {
+      "producer_endpoint": "/projects",
+      "producer_method": "POST",
+      "producer_resource_name": "id",
+      "consumer_param": "id",
+      "consumer_endpoint": "/projects/{id}/merge_requests/{merge_request_id}/award_emoji",
+      "consumer_method": "GET"
+    },
+    {
+      "producer_endpoint": "/projects/{id}/merge_requests/{merge_request_id}/award_emoji",
+      "producer_method": "POST",
+      "producer_resource_name": "id",
+      "consumer_param": "award_id",
+      "consumer_endpoint": "/projects/{id}/merge_requests/{merge_request_id}/award_emoji/{award_id}",
+      "consumer_method": "GET"
+    },
+    {
+      "producer_endpoint": "/projects",
+      "producer_method": "POST",
+      "producer_resource_name": "id",
+      "consumer_param": "id",
+      "consumer_endpoint": "/projects/{id}/merge_requests/{merge_request_id}/award_emoji/{award_id}",
+      "consumer_method": "GET"
+    },
+    {
+      "producer_endpoint": "/projects/{id}/merge_requests/{merge_request_id}/award_emoji",
+      "producer_method": "POST",
+      "producer_resource_name": "id",
+      "consumer_param": "award_id",
+      "consumer_endpoint": "/projects/{id}/merge_requests/{merge_request_id}/award_emoji/{award_id}",
+      "consumer_method": "DELETE"
+    },
+    {
+      "producer_endpoint": "/projects",
+      "producer_method": "POST",
+      "producer_resource_name": "id",
+      "consumer_param": "id",
+      "consumer_endpoint": "/projects/{id}/merge_requests/{merge_request_id}/award_emoji/{award_id}",
+      "consumer_method": "DELETE"
+    },
+    {
+      "producer_endpoint": "/projects",
+      "producer_method": "GET",
+      "producer_resource_name": "id",
+      "consumer_param": "id",
+      "consumer_endpoint": "/projects/{id}/merge_requests/{merge_request_id}/cancel_merge_when_build_succeeds",
+      "consumer_method": "POST"
+    },
+    {
+      "producer_endpoint": "/projects",
+      "producer_method": "POST",
+      "producer_resource_name": "id",
+      "consumer_param": "id",
+      "consumer_endpoint": "/projects/{id}/merge_requests/{merge_request_id}/changes",
+      "consumer_method": "GET"
+    },
+    {
+      "producer_endpoint": "/projects",
+      "producer_method": "POST",
+      "producer_resource_name": "id",
+      "consumer_param": "id",
+      "consumer_endpoint": "/projects/{id}/merge_requests/{merge_request_id}/closes_issues",
+      "consumer_method": "GET"
+    },
+    {
+      "producer_endpoint": "/projects",
+      "producer_method": "POST",
+      "producer_resource_name": "id",
+      "consumer_param": "id",
+      "consumer_endpoint": "/projects/{id}/merge_requests/{merge_request_id}/comments",
+      "consumer_method": "POST"
+    },
+    {
+      "producer_endpoint": "/projects",
+      "producer_method": "POST",
+      "producer_resource_name": "id",
+      "consumer_param": "id",
+      "consumer_endpoint": "/projects/{id}/merge_requests/{merge_request_id}/comments",
+      "consumer_method": "GET"
+    },
+    {
+      "producer_endpoint": "/projects",
+      "producer_method": "POST",
+      "producer_resource_name": "id",
+      "consumer_param": "id",
+      "consumer_endpoint": "/projects/{id}/merge_requests/{merge_request_id}/commits",
+      "consumer_method": "GET"
+    },
+    {
+      "producer_endpoint": "/projects",
+      "producer_method": "POST",
+      "producer_resource_name": "id",
+      "consumer_param": "id",
+      "consumer_endpoint": "/projects/{id}/merge_requests/{merge_request_id}/merge",
+      "consumer_method": "PUT"
+    },
+    {
+      "producer_endpoint": "/projects",
+      "producer_method": "POST",
+      "producer_resource_name": "id",
+      "consumer_param": "id",
+      "consumer_endpoint": "/projects/{id}/merge_requests/{merge_request_id}/notes/{note_id}/award_emoji",
+      "consumer_method": "POST"
+    },
+    {
+      "producer_endpoint": "/projects",
+      "producer_method": "GET",
+      "producer_resource_name": "id",
+      "consumer_param": "id",
+      "consumer_endpoint": "/projects/{id}/merge_requests/{merge_request_id}/notes/{note_id}/award_emoji",
+      "consumer_method": "GET"
+    },
+    {
+      "producer_endpoint": "/projects/{id}/merge_requests/{merge_request_id}/notes/{note_id}/award_emoji",
+      "producer_method": "POST",
+      "producer_resource_name": "id",
+      "consumer_param": "award_id",
+      "consumer_endpoint": "/projects/{id}/merge_requests/{merge_request_id}/notes/{note_id}/award_emoji/{award_id}",
+      "consumer_method": "GET"
+    },
+    {
+      "producer_endpoint": "/projects",
+      "producer_method": "POST",
+      "producer_resource_name": "id",
+      "consumer_param": "id",
+      "consumer_endpoint": "/projects/{id}/merge_requests/{merge_request_id}/notes/{note_id}/award_emoji/{award_id}",
+      "consumer_method": "GET"
+    },
+    {
+      "producer_endpoint": "/projects/{id}/merge_requests/{merge_request_id}/notes/{note_id}/award_emoji",
+      "producer_method": "POST",
+      "producer_resource_name": "id",
+      "consumer_param": "award_id",
+      "consumer_endpoint": "/projects/{id}/merge_requests/{merge_request_id}/notes/{note_id}/award_emoji/{award_id}",
+      "consumer_method": "DELETE"
+    },
+    {
+      "producer_endpoint": "/projects",
+      "producer_method": "POST",
+      "producer_resource_name": "id",
+      "consumer_param": "id",
+      "consumer_endpoint": "/projects/{id}/merge_requests/{merge_request_id}/notes/{note_id}/award_emoji/{award_id}",
+      "consumer_method": "DELETE"
+    },
+    {
+      "producer_endpoint": "/projects",
+      "producer_method": "GET",
+      "producer_resource_name": "id",
+      "consumer_param": "id",
+      "consumer_endpoint": "/projects/{id}/merge_requests/{merge_request_id}/reset_spent_time",
+      "consumer_method": "POST"
+    },
+    {
+      "producer_endpoint": "/projects",
+      "producer_method": "POST",
+      "producer_resource_name": "id",
+      "consumer_param": "id",
+      "consumer_endpoint": "/projects/{id}/merge_requests/{merge_request_id}/reset_time_estimate",
+      "consumer_method": "POST"
+    },
+    {
+      "producer_endpoint": "/projects",
+      "producer_method": "POST",
+      "producer_resource_name": "id",
+      "consumer_param": "id",
+      "consumer_endpoint": "/projects/{id}/merge_requests/{merge_request_id}/time_estimate",
+      "consumer_method": "POST"
+    },
+    {
+      "producer_endpoint": "/projects",
+      "producer_method": "POST",
+      "producer_resource_name": "id",
+      "consumer_param": "id",
+      "consumer_endpoint": "/projects/{id}/merge_requests/{merge_request_id}/time_stats",
+      "consumer_method": "GET"
+    },
+    {
+      "producer_endpoint": "/projects",
+      "producer_method": "GET",
+      "producer_resource_name": "id",
+      "consumer_param": "id",
+      "consumer_endpoint": "/projects/{id}/merge_requests/{merge_request_id}/todo",
+      "consumer_method": "POST"
+    },
+    {
+      "producer_endpoint": "/projects",
+      "producer_method": "POST",
+      "producer_resource_name": "id",
+      "consumer_param": "id",
+      "consumer_endpoint": "/projects/{id}/merge_requests/{merge_request_id}/versions",
+      "consumer_method": "GET"
+    },
+    {
+      "producer_endpoint": "/projects",
+      "producer_method": "POST",
+      "producer_resource_name": "id",
+      "consumer_param": "id",
+      "consumer_endpoint": "/projects/{id}/merge_requests/{merge_request_id}/versions/{version_id}",
+      "consumer_method": "GET"
+    },
+    {
+      "producer_endpoint": "/projects",
+      "producer_method": "POST",
+      "producer_resource_name": "id",
+      "consumer_param": "id",
+      "consumer_endpoint": "/projects/{id}/merge_requests/{noteable_id}/notes",
+      "consumer_method": "POST"
+    },
+    {
+      "producer_endpoint": "/projects",
+      "producer_method": "GET",
+      "producer_resource_name": "id",
+      "consumer_param": "id",
+      "consumer_endpoint": "/projects/{id}/merge_requests/{noteable_id}/notes",
+      "consumer_method": "GET"
+    },
+    {
+      "producer_endpoint": "/projects",
+      "producer_method": "POST",
+      "producer_resource_name": "id",
+      "consumer_param": "id",
+      "consumer_endpoint": "/projects/{id}/merge_requests/{noteable_id}/notes/{note_id}",
+      "consumer_method": "PUT"
+    },
+    {
+      "producer_endpoint": "/projects",
+      "producer_method": "POST",
+      "producer_resource_name": "id",
+      "consumer_param": "id",
+      "consumer_endpoint": "/projects/{id}/merge_requests/{noteable_id}/notes/{note_id}",
+      "consumer_method": "GET"
+    },
+    {
+      "producer_endpoint": "/projects",
+      "producer_method": "POST",
+      "producer_resource_name": "id",
+      "consumer_param": "id",
+      "consumer_endpoint": "/projects/{id}/merge_requests/{noteable_id}/notes/{note_id}",
+      "consumer_method": "DELETE"
+    },
+    {
+      "producer_endpoint": "/projects",
+      "producer_method": "POST",
+      "producer_resource_name": "id",
+      "consumer_param": "id",
+      "consumer_endpoint": "/projects/{id}/merge_requests/{subscribable_id}/subscription",
+      "consumer_method": "POST"
+    },
+    {
+      "producer_endpoint": "/projects/{id}/merge_requests",
+      "producer_method": "POST",
+      "producer_resource_name": "id",
+      "consumer_param": "subscribable_id",
+      "consumer_endpoint": "/projects/{id}/merge_requests/{subscribable_id}/subscription",
+      "consumer_method": "POST"
+    },
+    {
+      "producer_endpoint": "/projects",
+      "producer_method": "POST",
+      "producer_resource_name": "id",
+      "consumer_param": "id",
+      "consumer_endpoint": "/projects/{id}/merge_requests/{subscribable_id}/subscription",
+      "consumer_method": "DELETE"
+    },
+    {
+      "producer_endpoint": "/projects/{id}/merge_requests",
+      "producer_method": "POST",
+      "producer_resource_name": "id",
+      "consumer_param": "subscribable_id",
+      "consumer_endpoint": "/projects/{id}/merge_requests/{subscribable_id}/subscription",
+      "consumer_method": "DELETE"
+    },
+    {
+      "producer_endpoint": "/projects",
+      "producer_method": "POST",
+      "producer_resource_name": "id",
+      "consumer_param": "id",
+      "consumer_endpoint": "/projects/{id}/milestones",
+      "consumer_method": "POST"
+    },
+    {
+      "producer_endpoint": "/projects",
+      "producer_method": "GET",
+      "producer_resource_name": "id",
+      "consumer_param": "id",
+      "consumer_endpoint": "/projects/{id}/milestones",
+      "consumer_method": "GET"
+    },
+    {
+      "producer_endpoint": "/projects",
+      "producer_method": "POST",
+      "producer_resource_name": "id",
+      "consumer_param": "id",
+      "consumer_endpoint": "/projects/{id}/milestones/{milestone_id}",
+      "consumer_method": "PUT"
+    },
+    {
+      "producer_endpoint": "/projects/{id}/milestones",
+      "producer_method": "POST",
+      "producer_resource_name": "id",
+      "consumer_param": "milestone_id",
+      "consumer_endpoint": "/projects/{id}/milestones/{milestone_id}",
+      "consumer_method": "PUT"
+    },
+    {
+      "producer_endpoint": "/projects",
+      "producer_method": "POST",
+      "producer_resource_name": "id",
+      "consumer_param": "id",
+      "consumer_endpoint": "/projects/{id}/milestones/{milestone_id}",
+      "consumer_method": "GET"
+    },
+    {
+      "producer_endpoint": "/projects/{id}/milestones",
+      "producer_method": "POST",
+      "producer_resource_name": "id",
+      "consumer_param": "milestone_id",
+      "consumer_endpoint": "/projects/{id}/milestones/{milestone_id}",
+      "consumer_method": "GET"
+    },
+    {
+      "producer_endpoint": "/projects",
+      "producer_method": "POST",
+      "producer_resource_name": "id",
+      "consumer_param": "id",
+      "consumer_endpoint": "/projects/{id}/milestones/{milestone_id}/issues",
+      "consumer_method": "GET"
+    },
+    {
+      "producer_endpoint": "/projects",
+      "producer_method": "POST",
+      "producer_resource_name": "id",
+      "consumer_param": "id",
+      "consumer_endpoint": "/projects/{id}/notification_settings",
+      "consumer_method": "PUT"
+    },
+    {
+      "producer_endpoint": "/projects",
+      "producer_method": "GET",
+      "producer_resource_name": "id",
+      "consumer_param": "id",
+      "consumer_endpoint": "/projects/{id}/notification_settings",
+      "consumer_method": "GET"
+    },
+    {
+      "producer_endpoint": "/projects",
+      "producer_method": "POST",
+      "producer_resource_name": "id",
+      "consumer_param": "id",
+      "consumer_endpoint": "/projects/{id}/pipeline",
+      "consumer_method": "POST"
+    },
+    {
+      "producer_endpoint": "/projects/{id}/pipelines",
+      "producer_method": "GET",
+      "producer_resource_name": "ref",
+      "consumer_param": "ref",
+      "consumer_endpoint": "/projects/{id}/pipeline",
+      "consumer_method": "POST"
+    },
+    {
+      "producer_endpoint": "/projects",
+      "producer_method": "POST",
+      "producer_resource_name": "id",
+      "consumer_param": "id",
+      "consumer_endpoint": "/projects/{id}/pipelines",
+      "consumer_method": "GET"
+    },
+    {
+      "producer_endpoint": "/projects",
+      "producer_method": "POST",
+      "producer_resource_name": "id",
+      "consumer_param": "id",
+      "consumer_endpoint": "/projects/{id}/pipelines/{pipeline_id}",
+      "consumer_method": "GET"
+    },
+    {
+      "producer_endpoint": "/projects",
+      "producer_method": "POST",
+      "producer_resource_name": "id",
+      "consumer_param": "id",
+      "consumer_endpoint": "/projects/{id}/pipelines/{pipeline_id}/cancel",
+      "consumer_method": "POST"
+    },
+    {
+      "producer_endpoint": "/projects",
+      "producer_method": "POST",
+      "producer_resource_name": "id",
+      "consumer_param": "id",
+      "consumer_endpoint": "/projects/{id}/pipelines/{pipeline_id}/retry",
+      "consumer_method": "POST"
+    },
+    {
+      "producer_endpoint": "/projects",
+      "producer_method": "POST",
+      "producer_resource_name": "id",
+      "consumer_param": "id",
+      "consumer_endpoint": "/projects/{id}/repository/archive",
+      "consumer_method": "GET"
+    },
+    {
+      "producer_endpoint": "/projects",
+      "producer_method": "GET",
+      "producer_resource_name": "id",
+      "consumer_param": "id",
+      "consumer_endpoint": "/projects/{id}/repository/blobs/{sha}",
+      "consumer_method": "GET"
+    },
+    {
+      "producer_endpoint": "/projects",
+      "producer_method": "GET",
+      "producer_resource_name": "id",
+      "consumer_param": "id",
+      "consumer_endpoint": "/projects/{id}/repository/branches",
+      "consumer_method": "POST"
+    },
+    {
+      "producer_endpoint": "/projects/{id}/pipelines",
+      "producer_method": "GET",
+      "producer_resource_name": "ref",
+      "consumer_param": "ref",
+      "consumer_endpoint": "/projects/{id}/repository/branches",
+      "consumer_method": "POST"
+    },
+    {
+      "producer_endpoint": "/projects",
+      "producer_method": "GET",
+      "producer_resource_name": "id",
+      "consumer_param": "id",
+      "consumer_endpoint": "/projects/{id}/repository/branches",
+      "consumer_method": "GET"
+    },
+    {
+      "producer_endpoint": "/projects",
+      "producer_method": "GET",
+      "producer_resource_name": "id",
+      "consumer_param": "id",
+      "consumer_endpoint": "/projects/{id}/repository/branches/{branch}",
+      "consumer_method": "GET"
+    },
+    {
+      "producer_endpoint": "/projects",
+      "producer_method": "POST",
+      "producer_resource_name": "id",
+      "consumer_param": "id",
+      "consumer_endpoint": "/projects/{id}/repository/branches/{branch}",
+      "consumer_method": "DELETE"
+    },
+    {
+      "producer_endpoint": "/projects",
+      "producer_method": "POST",
+      "producer_resource_name": "id",
+      "consumer_param": "id",
+      "consumer_endpoint": "/projects/{id}/repository/branches/{branch}/protect",
+      "consumer_method": "PUT"
+    },
+    {
+      "producer_endpoint": "/projects",
+      "producer_method": "GET",
+      "producer_resource_name": "id",
+      "consumer_param": "id",
+      "consumer_endpoint": "/projects/{id}/repository/branches/{branch}/unprotect",
+      "consumer_method": "PUT"
+    },
+    {
+      "producer_endpoint": "/projects",
+      "producer_method": "POST",
+      "producer_resource_name": "id",
+      "consumer_param": "id",
+      "consumer_endpoint": "/projects/{id}/repository/commits",
+      "consumer_method": "POST"
+    },
+    {
+      "producer_endpoint": "/projects",
+      "producer_method": "POST",
+      "producer_resource_name": "id",
+      "consumer_param": "id",
+      "consumer_endpoint": "/projects/{id}/repository/commits",
+      "consumer_method": "GET"
+    },
+    {
+      "producer_endpoint": "/projects",
+      "producer_method": "GET",
+      "producer_resource_name": "id",
+      "consumer_param": "id",
+      "consumer_endpoint": "/projects/{id}/repository/commits/{sha}",
+      "consumer_method": "GET"
+    },
+    {
+      "producer_endpoint": "/projects",
+      "producer_method": "GET",
+      "producer_resource_name": "id",
+      "consumer_param": "id",
+      "consumer_endpoint": "/projects/{id}/repository/commits/{sha}/blob",
+      "consumer_method": "GET"
+    },
+    {
+      "producer_endpoint": "/projects",
+      "producer_method": "POST",
+      "producer_resource_name": "id",
+      "consumer_param": "id",
+      "consumer_endpoint": "/projects/{id}/repository/commits/{sha}/builds",
+      "consumer_method": "GET"
+    },
+    {
+      "producer_endpoint": "/projects/{id}/builds/{build_id}/artifacts/keep",
+      "producer_method": "POST",
+      "producer_resource_name": "sha",
+      "consumer_param": "sha",
+      "consumer_endpoint": "/projects/{id}/repository/commits/{sha}/builds",
+      "consumer_method": "GET"
+    },
+    {
+      "producer_endpoint": "/projects",
+      "producer_method": "GET",
+      "producer_resource_name": "id",
+      "consumer_param": "id",
+      "consumer_endpoint": "/projects/{id}/repository/commits/{sha}/cherry_pick",
+      "consumer_method": "POST"
+    },
+    {
+      "producer_endpoint": "/projects",
+      "producer_method": "POST",
+      "producer_resource_name": "id",
+      "consumer_param": "id",
+      "consumer_endpoint": "/projects/{id}/repository/commits/{sha}/comments",
+      "consumer_method": "POST"
+    },
+    {
+      "producer_endpoint": "/projects/{id}/merge_requests",
+      "producer_method": "POST",
+      "producer_resource_name": "sha",
+      "consumer_param": "sha",
+      "consumer_endpoint": "/projects/{id}/repository/commits/{sha}/comments",
+      "consumer_method": "POST"
+    },
+    {
+      "producer_endpoint": "/projects",
+      "producer_method": "POST",
+      "producer_resource_name": "id",
+      "consumer_param": "id",
+      "consumer_endpoint": "/projects/{id}/repository/commits/{sha}/comments",
+      "consumer_method": "GET"
+    },
+    {
+      "producer_endpoint": "/projects",
+      "producer_method": "GET",
+      "producer_resource_name": "id",
+      "consumer_param": "id",
+      "consumer_endpoint": "/projects/{id}/repository/commits/{sha}/diff",
+      "consumer_method": "GET"
+    },
+    {
+      "producer_endpoint": "/projects/{id}/merge_requests",
+      "producer_method": "POST",
+      "producer_resource_name": "sha",
+      "consumer_param": "sha",
+      "consumer_endpoint": "/projects/{id}/repository/commits/{sha}/diff",
+      "consumer_method": "GET"
+    },
+    {
+      "producer_endpoint": "/projects",
+      "producer_method": "POST",
+      "producer_resource_name": "id",
+      "consumer_param": "id",
+      "consumer_endpoint": "/projects/{id}/repository/commits/{sha}/statuses",
+      "consumer_method": "GET"
+    },
+    {
+      "producer_endpoint": "/projects/{id}/merge_requests",
+      "producer_method": "POST",
+      "producer_resource_name": "sha",
+      "consumer_param": "sha",
+      "consumer_endpoint": "/projects/{id}/repository/commits/{sha}/statuses",
+      "consumer_method": "GET"
+    },
+    {
+      "producer_endpoint": "/projects",
+      "producer_method": "POST",
+      "producer_resource_name": "id",
+      "consumer_param": "id",
+      "consumer_endpoint": "/projects/{id}/repository/compare",
+      "consumer_method": "GET"
+    },
+    {
+      "producer_endpoint": "/projects",
+      "producer_method": "GET",
+      "producer_resource_name": "id",
+      "consumer_param": "id",
+      "consumer_endpoint": "/projects/{id}/repository/contributors",
+      "consumer_method": "GET"
+    },
+    {
+      "producer_endpoint": "/projects",
+      "producer_method": "POST",
+      "producer_resource_name": "id",
+      "consumer_param": "id",
+      "consumer_endpoint": "/projects/{id}/repository/files",
+      "consumer_method": "POST"
+    },
+    {
+      "producer_endpoint": "/projects",
+      "producer_method": "POST",
+      "producer_resource_name": "id",
+      "consumer_param": "id",
+      "consumer_endpoint": "/projects/{id}/repository/files",
+      "consumer_method": "PUT"
+    },
+    {
+      "producer_endpoint": "/projects",
+      "producer_method": "POST",
+      "producer_resource_name": "id",
+      "consumer_param": "id",
+      "consumer_endpoint": "/projects/{id}/repository/files",
+      "consumer_method": "GET"
+    },
+    {
+      "producer_endpoint": "/projects/{id}/pipelines",
+      "producer_method": "GET",
+      "producer_resource_name": "ref",
+      "consumer_param": "ref",
+      "consumer_endpoint": "/projects/{id}/repository/files",
+      "consumer_method": "GET"
+    },
+    {
+      "producer_endpoint": "/projects",
+      "producer_method": "POST",
+      "producer_resource_name": "id",
+      "consumer_param": "id",
+      "consumer_endpoint": "/projects/{id}/repository/files",
+      "consumer_method": "DELETE"
+    },
+    {
+      "producer_endpoint": "/projects",
+      "producer_method": "GET",
+      "producer_resource_name": "id",
+      "consumer_param": "id",
+      "consumer_endpoint": "/projects/{id}/repository/merged_branches",
+      "consumer_method": "DELETE"
+    },
+    {
+      "producer_endpoint": "/projects",
+      "producer_method": "GET",
+      "producer_resource_name": "id",
+      "consumer_param": "id",
+      "consumer_endpoint": "/projects/{id}/repository/raw_blobs/{sha}",
+      "consumer_method": "GET"
+    },
+    {
+      "producer_endpoint": "/projects",
+      "producer_method": "POST",
+      "producer_resource_name": "id",
+      "consumer_param": "id",
+      "consumer_endpoint": "/projects/{id}/repository/tags",
+      "consumer_method": "POST"
+    },
+    {
+      "producer_endpoint": "/projects/{id}/pipeline",
+      "producer_method": "POST",
+      "producer_resource_name": "ref",
+      "consumer_param": "ref",
+      "consumer_endpoint": "/projects/{id}/repository/tags",
+      "consumer_method": "POST"
+    },
+    {
+      "producer_endpoint": "/projects",
+      "producer_method": "POST",
+      "producer_resource_name": "id",
+      "consumer_param": "id",
+      "consumer_endpoint": "/projects/{id}/repository/tags",
+      "consumer_method": "GET"
+    },
+    {
+      "producer_endpoint": "/projects",
+      "producer_method": "POST",
+      "producer_resource_name": "id",
+      "consumer_param": "id",
+      "consumer_endpoint": "/projects/{id}/repository/tags/{tag_name}",
+      "consumer_method": "GET"
+    },
+    {
+      "producer_endpoint": "/projects/{id}/repository/tags",
+      "producer_method": "POST",
+      "producer_resource_name": "tag_name",
+      "consumer_param": "tag_name",
+      "consumer_endpoint": "/projects/{id}/repository/tags/{tag_name}",
+      "consumer_method": "GET"
+    },
+    {
+      "producer_endpoint": "/projects",
+      "producer_method": "GET",
+      "producer_resource_name": "id",
+      "consumer_param": "id",
+      "consumer_endpoint": "/projects/{id}/repository/tags/{tag_name}",
+      "consumer_method": "DELETE"
+    },
+    {
+      "producer_endpoint": "/projects/{id}/repository/tags",
+      "producer_method": "GET",
+      "producer_resource_name": "tag_name",
+      "consumer_param": "tag_name",
+      "consumer_endpoint": "/projects/{id}/repository/tags/{tag_name}",
+      "consumer_method": "DELETE"
+    },
+    {
+      "producer_endpoint": "/projects",
+      "producer_method": "POST",
+      "producer_resource_name": "id",
+      "consumer_param": "id",
+      "consumer_endpoint": "/projects/{id}/repository/tags/{tag_name}/release",
+      "consumer_method": "POST"
+    },
+    {
+      "producer_endpoint": "/projects/{id}/repository/tags",
+      "producer_method": "POST",
+      "producer_resource_name": "tag_name",
+      "consumer_param": "tag_name",
+      "consumer_endpoint": "/projects/{id}/repository/tags/{tag_name}/release",
+      "consumer_method": "POST"
+    },
+    {
+      "producer_endpoint": "/projects",
+      "producer_method": "POST",
+      "producer_resource_name": "id",
+      "consumer_param": "id",
+      "consumer_endpoint": "/projects/{id}/repository/tags/{tag_name}/release",
+      "consumer_method": "PUT"
+    },
+    {
+      "producer_endpoint": "/projects/{id}/repository/tags",
+      "producer_method": "POST",
+      "producer_resource_name": "tag_name",
+      "consumer_param": "tag_name",
+      "consumer_endpoint": "/projects/{id}/repository/tags/{tag_name}/release",
+      "consumer_method": "PUT"
+    },
+    {
+      "producer_endpoint": "/projects",
+      "producer_method": "GET",
+      "producer_resource_name": "id",
+      "consumer_param": "id",
+      "consumer_endpoint": "/projects/{id}/repository/tree",
+      "consumer_method": "GET"
+    },
+    {
+      "producer_endpoint": "/projects",
+      "producer_method": "GET",
+      "producer_resource_name": "id",
+      "consumer_param": "id",
+      "consumer_endpoint": "/projects/{id}/runners",
+      "consumer_method": "POST"
+    },
+    {
+      "producer_endpoint": "/projects",
+      "producer_method": "GET",
+      "producer_resource_name": "id",
+      "consumer_param": "id",
+      "consumer_endpoint": "/projects/{id}/runners",
+      "consumer_method": "GET"
+    },
+    {
+      "producer_endpoint": "/projects",
+      "producer_method": "POST",
+      "producer_resource_name": "id",
+      "consumer_param": "id",
+      "consumer_endpoint": "/projects/{id}/runners/{runner_id}",
+      "consumer_method": "DELETE"
+    },
+    {
+      "producer_endpoint": "/projects/{id}/runners",
+      "producer_method": "POST",
+      "producer_resource_name": "id",
+      "consumer_param": "runner_id",
+      "consumer_endpoint": "/projects/{id}/runners/{runner_id}",
+      "consumer_method": "DELETE"
+    },
+    {
+      "producer_endpoint": "/projects",
+      "producer_method": "POST",
+      "producer_resource_name": "id",
+      "consumer_param": "id",
+      "consumer_endpoint": "/projects/{id}/services/asana",
+      "consumer_method": "PUT"
+    },
+    {
+      "producer_endpoint": "/projects",
+      "producer_method": "POST",
+      "producer_resource_name": "id",
+      "consumer_param": "id",
+      "consumer_endpoint": "/projects/{id}/services/assembla",
+      "consumer_method": "PUT"
+    },
+    {
+      "producer_endpoint": "/projects/{id}/keys",
+      "producer_method": "POST",
+      "producer_resource_name": "key",
+      "consumer_param": "build_key",
+      "consumer_endpoint": "/projects/{id}/services/bamboo",
+      "consumer_method": "PUT"
+    },
+    {
+      "producer_endpoint": "/projects",
+      "producer_method": "POST",
+      "producer_resource_name": "id",
+      "consumer_param": "id",
+      "consumer_endpoint": "/projects/{id}/services/bamboo",
+      "consumer_method": "PUT"
+    },
+    {
+      "producer_endpoint": "/projects",
+      "producer_method": "POST",
+      "producer_resource_name": "id",
+      "consumer_param": "id",
+      "consumer_endpoint": "/projects/{id}/services/bugzilla",
+      "consumer_method": "PUT"
+    },
+    {
+      "producer_endpoint": "/projects",
+      "producer_method": "POST",
+      "producer_resource_name": "id",
+      "consumer_param": "id",
+      "consumer_endpoint": "/projects/{id}/services/buildkite",
+      "consumer_method": "PUT"
+    },
+    {
+      "producer_endpoint": "/projects",
+      "producer_method": "POST",
+      "producer_resource_name": "id",
+      "consumer_param": "id",
+      "consumer_endpoint": "/projects/{id}/services/builds-email",
+      "consumer_method": "PUT"
+    },
+    {
+      "producer_endpoint": "/projects",
+      "producer_method": "POST",
+      "producer_resource_name": "id",
+      "consumer_param": "id",
+      "consumer_endpoint": "/projects/{id}/services/campfire",
+      "consumer_method": "PUT"
+    },
+    {
+      "producer_endpoint": "/projects",
+      "producer_method": "POST",
+      "producer_resource_name": "id",
+      "consumer_param": "id",
+      "consumer_endpoint": "/projects/{id}/services/custom-issue-tracker",
+      "consumer_method": "PUT"
+    },
+    {
+      "producer_endpoint": "/projects",
+      "producer_method": "GET",
+      "producer_resource_name": "id",
+      "consumer_param": "id",
+      "consumer_endpoint": "/projects/{id}/services/drone-ci",
+      "consumer_method": "PUT"
+    },
+    {
+      "producer_endpoint": "/projects",
+      "producer_method": "GET",
+      "producer_resource_name": "id",
+      "consumer_param": "id",
+      "consumer_endpoint": "/projects/{id}/services/emails-on-push",
+      "consumer_method": "PUT"
+    },
+    {
+      "producer_endpoint": "/projects",
+      "producer_method": "GET",
+      "producer_resource_name": "id",
+      "consumer_param": "id",
+      "consumer_endpoint": "/projects/{id}/services/external-wiki",
+      "consumer_method": "PUT"
+    },
+    {
+      "producer_endpoint": "/projects",
+      "producer_method": "POST",
+      "producer_resource_name": "id",
+      "consumer_param": "id",
+      "consumer_endpoint": "/projects/{id}/services/flowdock",
+      "consumer_method": "PUT"
+    },
+    {
+      "producer_endpoint": "/projects/{id}/keys",
+      "producer_method": "POST",
+      "producer_resource_name": "key",
+      "consumer_param": "api_key",
+      "consumer_endpoint": "/projects/{id}/services/gemnasium",
+      "consumer_method": "PUT"
+    },
+    {
+      "producer_endpoint": "/projects",
+      "producer_method": "POST",
+      "producer_resource_name": "id",
+      "consumer_param": "id",
+      "consumer_endpoint": "/projects/{id}/services/gemnasium",
+      "consumer_method": "PUT"
+    },
+    {
+      "producer_endpoint": "/projects",
+      "producer_method": "POST",
+      "producer_resource_name": "id",
+      "consumer_param": "id",
+      "consumer_endpoint": "/projects/{id}/services/hipchat",
+      "consumer_method": "PUT"
+    },
+    {
+      "producer_endpoint": "/projects",
+      "producer_method": "GET",
+      "producer_resource_name": "id",
+      "consumer_param": "id",
+      "consumer_endpoint": "/projects/{id}/services/irker",
+      "consumer_method": "PUT"
+    },
+    {
+      "producer_endpoint": "/projects/{id}/keys",
+      "producer_method": "GET",
+      "producer_resource_name": "key",
+      "consumer_param": "project_key",
+      "consumer_endpoint": "/projects/{id}/services/jira",
+      "consumer_method": "PUT"
+    },
+    {
+      "producer_endpoint": "/projects",
+      "producer_method": "POST",
+      "producer_resource_name": "id",
+      "consumer_param": "id",
+      "consumer_endpoint": "/projects/{id}/services/jira",
+      "consumer_method": "PUT"
+    },
+    {
+      "producer_endpoint": "/projects",
+      "producer_method": "POST",
+      "producer_resource_name": "id",
+      "consumer_param": "id",
+      "consumer_endpoint": "/projects/{id}/services/kubernetes",
+      "consumer_method": "PUT"
+    },
+    {
+      "producer_endpoint": "/projects",
+      "producer_method": "GET",
+      "producer_resource_name": "id",
+      "consumer_param": "id",
+      "consumer_endpoint": "/projects/{id}/services/mattermost",
+      "consumer_method": "PUT"
+    },
+    {
+      "producer_endpoint": "/projects",
+      "producer_method": "POST",
+      "producer_resource_name": "id",
+      "consumer_param": "id",
+      "consumer_endpoint": "/projects/{id}/services/mattermost-slash-commands",
+      "consumer_method": "PUT"
+    },
+    {
+      "producer_endpoint": "/projects",
+      "producer_method": "GET",
+      "producer_resource_name": "id",
+      "consumer_param": "id",
+      "consumer_endpoint": "/projects/{id}/services/mattermost_slash_commands/trigger",
+      "consumer_method": "POST"
+    },
+    {
+      "producer_endpoint": "/projects",
+      "producer_method": "POST",
+      "producer_resource_name": "id",
+      "consumer_param": "id",
+      "consumer_endpoint": "/projects/{id}/services/pipelines-email",
+      "consumer_method": "PUT"
+    },
+    {
+      "producer_endpoint": "/projects",
+      "producer_method": "POST",
+      "producer_resource_name": "id",
+      "consumer_param": "id",
+      "consumer_endpoint": "/projects/{id}/services/pivotaltracker",
+      "consumer_method": "PUT"
+    },
+    {
+      "producer_endpoint": "/projects",
+      "producer_method": "POST",
+      "producer_resource_name": "id",
+      "consumer_param": "id",
+      "consumer_endpoint": "/projects/{id}/services/pushover",
+      "consumer_method": "PUT"
+    },
+    {
+      "producer_endpoint": "/projects",
+      "producer_method": "GET",
+      "producer_resource_name": "id",
+      "consumer_param": "id",
+      "consumer_endpoint": "/projects/{id}/services/redmine",
+      "consumer_method": "PUT"
+    },
+    {
+      "producer_endpoint": "/projects",
+      "producer_method": "GET",
+      "producer_resource_name": "id",
+      "consumer_param": "id",
+      "consumer_endpoint": "/projects/{id}/services/slack",
+      "consumer_method": "PUT"
+    },
+    {
+      "producer_endpoint": "/projects",
+      "producer_method": "POST",
+      "producer_resource_name": "id",
+      "consumer_param": "id",
+      "consumer_endpoint": "/projects/{id}/services/slack-slash-commands",
+      "consumer_method": "PUT"
+    },
+    {
+      "producer_endpoint": "/projects",
+      "producer_method": "POST",
+      "producer_resource_name": "id",
+      "consumer_param": "id",
+      "consumer_endpoint": "/projects/{id}/services/slack_slash_commands/trigger",
+      "consumer_method": "POST"
+    },
+    {
+      "producer_endpoint": "/projects",
+      "producer_method": "POST",
+      "producer_resource_name": "id",
+      "consumer_param": "id",
+      "consumer_endpoint": "/projects/{id}/services/teamcity",
+      "consumer_method": "PUT"
+    },
+    {
+      "producer_endpoint": "/projects",
+      "producer_method": "POST",
+      "producer_resource_name": "id",
+      "consumer_param": "id",
+      "consumer_endpoint": "/projects/{id}/services/{service_slug}",
+      "consumer_method": "GET"
+    },
+    {
+      "producer_endpoint": "/projects",
+      "producer_method": "POST",
+      "producer_resource_name": "id",
+      "consumer_param": "id",
+      "consumer_endpoint": "/projects/{id}/services/{service_slug}",
+      "consumer_method": "DELETE"
+    },
+    {
+      "producer_endpoint": "/projects",
+      "producer_method": "POST",
+      "producer_resource_name": "id",
+      "consumer_param": "id",
+      "consumer_endpoint": "/projects/{id}/share",
+      "consumer_method": "POST"
+    },
+    {
+      "producer_endpoint": "/projects",
+      "producer_method": "POST",
+      "producer_resource_name": "id",
+      "consumer_param": "id",
+      "consumer_endpoint": "/projects/{id}/share/{group_id}",
+      "consumer_method": "DELETE"
+    },
+    {
+      "producer_endpoint": "/projects/{id}/share",
+      "producer_method": "POST",
+      "producer_resource_name": "group_id",
+      "consumer_param": "group_id",
+      "consumer_endpoint": "/projects/{id}/share/{group_id}",
+      "consumer_method": "DELETE"
+    },
+    {
+      "producer_endpoint": "/projects",
+      "producer_method": "POST",
+      "producer_resource_name": "id",
+      "consumer_param": "id",
+      "consumer_endpoint": "/projects/{id}/snippets",
+      "consumer_method": "POST"
+    },
+    {
+      "producer_endpoint": "/projects",
+      "producer_method": "POST",
+      "producer_resource_name": "id",
+      "consumer_param": "id",
+      "consumer_endpoint": "/projects/{id}/snippets",
+      "consumer_method": "GET"
+    },
+    {
+      "producer_endpoint": "/projects",
+      "producer_method": "POST",
+      "producer_resource_name": "id",
+      "consumer_param": "id",
+      "consumer_endpoint": "/projects/{id}/snippets/{noteable_id}/notes",
+      "consumer_method": "POST"
+    },
+    {
+      "producer_endpoint": "/projects",
+      "producer_method": "POST",
+      "producer_resource_name": "id",
+      "consumer_param": "id",
+      "consumer_endpoint": "/projects/{id}/snippets/{noteable_id}/notes",
+      "consumer_method": "GET"
+    },
+    {
+      "producer_endpoint": "/projects",
+      "producer_method": "POST",
+      "producer_resource_name": "id",
+      "consumer_param": "id",
+      "consumer_endpoint": "/projects/{id}/snippets/{noteable_id}/notes/{note_id}",
+      "consumer_method": "PUT"
+    },
+    {
+      "producer_endpoint": "/projects",
+      "producer_method": "POST",
+      "producer_resource_name": "id",
+      "consumer_param": "id",
+      "consumer_endpoint": "/projects/{id}/snippets/{noteable_id}/notes/{note_id}",
+      "consumer_method": "GET"
+    },
+    {
+      "producer_endpoint": "/projects",
+      "producer_method": "GET",
+      "producer_resource_name": "id",
+      "consumer_param": "id",
+      "consumer_endpoint": "/projects/{id}/snippets/{noteable_id}/notes/{note_id}",
+      "consumer_method": "DELETE"
+    },
+    {
+      "producer_endpoint": "/projects",
+      "producer_method": "POST",
+      "producer_resource_name": "id",
+      "consumer_param": "id",
+      "consumer_endpoint": "/projects/{id}/snippets/{snippet_id}",
+      "consumer_method": "PUT"
+    },
+    {
+      "producer_endpoint": "/projects/{id}/snippets",
+      "producer_method": "POST",
+      "producer_resource_name": "id",
+      "consumer_param": "snippet_id",
+      "consumer_endpoint": "/projects/{id}/snippets/{snippet_id}",
+      "consumer_method": "PUT"
+    },
+    {
+      "producer_endpoint": "/projects",
+      "producer_method": "POST",
+      "producer_resource_name": "id",
+      "consumer_param": "id",
+      "consumer_endpoint": "/projects/{id}/snippets/{snippet_id}",
+      "consumer_method": "GET"
+    },
+    {
+      "producer_endpoint": "/projects/{id}/snippets",
+      "producer_method": "POST",
+      "producer_resource_name": "id",
+      "consumer_param": "snippet_id",
+      "consumer_endpoint": "/projects/{id}/snippets/{snippet_id}",
+      "consumer_method": "GET"
+    },
+    {
+      "producer_endpoint": "/projects",
+      "producer_method": "POST",
+      "producer_resource_name": "id",
+      "consumer_param": "id",
+      "consumer_endpoint": "/projects/{id}/snippets/{snippet_id}",
+      "consumer_method": "DELETE"
+    },
+    {
+      "producer_endpoint": "/projects/{id}/snippets",
+      "producer_method": "POST",
+      "producer_resource_name": "id",
+      "consumer_param": "snippet_id",
+      "consumer_endpoint": "/projects/{id}/snippets/{snippet_id}",
+      "consumer_method": "DELETE"
+    },
+    {
+      "producer_endpoint": "/projects/{id}/issues/{issue_id}/award_emoji",
+      "producer_method": "POST",
+      "producer_resource_name": "name",
+      "consumer_param": "name",
+      "consumer_endpoint": "/projects/{id}/snippets/{snippet_id}/award_emoji",
+      "consumer_method": "POST"
+    },
+    {
+      "producer_endpoint": "/projects",
+      "producer_method": "POST",
+      "producer_resource_name": "id",
+      "consumer_param": "id",
+      "consumer_endpoint": "/projects/{id}/snippets/{snippet_id}/award_emoji",
+      "consumer_method": "POST"
+    },
+    {
+      "producer_endpoint": "/projects",
+      "producer_method": "GET",
+      "producer_resource_name": "id",
+      "consumer_param": "id",
+      "consumer_endpoint": "/projects/{id}/snippets/{snippet_id}/award_emoji",
+      "consumer_method": "GET"
+    },
+    {
+      "producer_endpoint": "/projects/{id}/snippets/{snippet_id}/award_emoji",
+      "producer_method": "POST",
+      "producer_resource_name": "id",
+      "consumer_param": "award_id",
+      "consumer_endpoint": "/projects/{id}/snippets/{snippet_id}/award_emoji/{award_id}",
+      "consumer_method": "GET"
+    },
+    {
+      "producer_endpoint": "/projects",
+      "producer_method": "POST",
+      "producer_resource_name": "id",
+      "consumer_param": "id",
+      "consumer_endpoint": "/projects/{id}/snippets/{snippet_id}/award_emoji/{award_id}",
+      "consumer_method": "GET"
+    },
+    {
+      "producer_endpoint": "/projects/{id}/snippets/{snippet_id}/award_emoji",
+      "producer_method": "POST",
+      "producer_resource_name": "id",
+      "consumer_param": "award_id",
+      "consumer_endpoint": "/projects/{id}/snippets/{snippet_id}/award_emoji/{award_id}",
+      "consumer_method": "DELETE"
+    },
+    {
+      "producer_endpoint": "/projects",
+      "producer_method": "POST",
+      "producer_resource_name": "id",
+      "consumer_param": "id",
+      "consumer_endpoint": "/projects/{id}/snippets/{snippet_id}/award_emoji/{award_id}",
+      "consumer_method": "DELETE"
+    },
+    {
+      "producer_endpoint": "/projects/{id}/snippets/{snippet_id}/award_emoji",
+      "producer_method": "POST",
+      "producer_resource_name": "name",
+      "consumer_param": "name",
+      "consumer_endpoint": "/projects/{id}/snippets/{snippet_id}/notes/{note_id}/award_emoji",
+      "consumer_method": "POST"
+    },
+    {
+      "producer_endpoint": "/projects",
+      "producer_method": "POST",
+      "producer_resource_name": "id",
+      "consumer_param": "id",
+      "consumer_endpoint": "/projects/{id}/snippets/{snippet_id}/notes/{note_id}/award_emoji",
+      "consumer_method": "POST"
+    },
+    {
+      "producer_endpoint": "/projects",
+      "producer_method": "POST",
+      "producer_resource_name": "id",
+      "consumer_param": "id",
+      "consumer_endpoint": "/projects/{id}/snippets/{snippet_id}/notes/{note_id}/award_emoji",
+      "consumer_method": "GET"
+    },
+    {
+      "producer_endpoint": "/projects/{id}/snippets/{snippet_id}/notes/{note_id}/award_emoji",
+      "producer_method": "POST",
+      "producer_resource_name": "id",
+      "consumer_param": "award_id",
+      "consumer_endpoint": "/projects/{id}/snippets/{snippet_id}/notes/{note_id}/award_emoji/{award_id}",
+      "consumer_method": "GET"
+    },
+    {
+      "producer_endpoint": "/projects",
+      "producer_method": "POST",
+      "producer_resource_name": "id",
+      "consumer_param": "id",
+      "consumer_endpoint": "/projects/{id}/snippets/{snippet_id}/notes/{note_id}/award_emoji/{award_id}",
+      "consumer_method": "GET"
+    },
+    {
+      "producer_endpoint": "/projects/{id}/snippets/{snippet_id}/notes/{note_id}/award_emoji",
+      "producer_method": "POST",
+      "producer_resource_name": "id",
+      "consumer_param": "award_id",
+      "consumer_endpoint": "/projects/{id}/snippets/{snippet_id}/notes/{note_id}/award_emoji/{award_id}",
+      "consumer_method": "DELETE"
+    },
+    {
+      "producer_endpoint": "/projects",
+      "producer_method": "POST",
+      "producer_resource_name": "id",
+      "consumer_param": "id",
+      "consumer_endpoint": "/projects/{id}/snippets/{snippet_id}/notes/{note_id}/award_emoji/{award_id}",
+      "consumer_method": "DELETE"
+    },
+    {
+      "producer_endpoint": "/projects",
+      "producer_method": "POST",
+      "producer_resource_name": "id",
+      "consumer_param": "id",
+      "consumer_endpoint": "/projects/{id}/snippets/{snippet_id}/raw",
+      "consumer_method": "GET"
+    },
+    {
+      "producer_endpoint": "/projects",
+      "producer_method": "POST",
+      "producer_resource_name": "id",
+      "consumer_param": "id",
+      "consumer_endpoint": "/projects/{id}/star",
+      "consumer_method": "POST"
+    },
+    {
+      "producer_endpoint": "/projects",
+      "producer_method": "POST",
+      "producer_resource_name": "id",
+      "consumer_param": "id",
+      "consumer_endpoint": "/projects/{id}/star",
+      "consumer_method": "DELETE"
+    },
+    {
+      "producer_endpoint": "/projects",
+      "producer_method": "POST",
+      "producer_resource_name": "id",
+      "consumer_param": "id",
+      "consumer_endpoint": "/projects/{id}/statuses/{sha}",
+      "consumer_method": "POST"
+    },
+    {
+      "producer_endpoint": "/projects/{id}/pipeline",
+      "producer_method": "POST",
+      "producer_resource_name": "sha",
+      "consumer_param": "sha",
+      "consumer_endpoint": "/projects/{id}/statuses/{sha}",
+      "consumer_method": "POST"
+    },
+    {
+      "producer_endpoint": "/projects",
+      "producer_method": "POST",
+      "producer_resource_name": "id",
+      "consumer_param": "id",
+      "consumer_endpoint": "/projects/{id}/triggers",
+      "consumer_method": "POST"
+    },
+    {
+      "producer_endpoint": "/projects",
+      "producer_method": "POST",
+      "producer_resource_name": "id",
+      "consumer_param": "id",
+      "consumer_endpoint": "/projects/{id}/triggers",
+      "consumer_method": "GET"
+    },
+    {
+      "producer_endpoint": "/projects",
+      "producer_method": "POST",
+      "producer_resource_name": "id",
+      "consumer_param": "id",
+      "consumer_endpoint": "/projects/{id}/triggers/{token}",
+      "consumer_method": "GET"
+    },
+    {
+      "producer_endpoint": "/projects/{id}/triggers",
+      "producer_method": "POST",
+      "producer_resource_name": "token",
+      "consumer_param": "token",
+      "consumer_endpoint": "/projects/{id}/triggers/{token}",
+      "consumer_method": "GET"
+    },
+    {
+      "producer_endpoint": "/projects",
+      "producer_method": "POST",
+      "producer_resource_name": "id",
+      "consumer_param": "id",
+      "consumer_endpoint": "/projects/{id}/triggers/{token}",
+      "consumer_method": "DELETE"
+    },
+    {
+      "producer_endpoint": "/projects/{id}/triggers",
+      "producer_method": "POST",
+      "producer_resource_name": "token",
+      "consumer_param": "token",
+      "consumer_endpoint": "/projects/{id}/triggers/{token}",
+      "consumer_method": "DELETE"
+    },
+    {
+      "producer_endpoint": "/projects",
+      "producer_method": "GET",
+      "producer_resource_name": "id",
+      "consumer_param": "id",
+      "consumer_endpoint": "/projects/{id}/unarchive",
+      "consumer_method": "POST"
+    },
+    {
+      "producer_endpoint": "/projects",
+      "producer_method": "POST",
+      "producer_resource_name": "id",
+      "consumer_param": "id",
+      "consumer_endpoint": "/projects/{id}/uploads",
+      "consumer_method": "POST"
+    },
+    {
+      "producer_endpoint": "/projects",
+      "producer_method": "GET",
+      "producer_resource_name": "id",
+      "consumer_param": "id",
+      "consumer_endpoint": "/projects/{id}/users",
+      "consumer_method": "GET"
+    },
+    {
+      "producer_endpoint": "/projects",
+      "producer_method": "POST",
+      "producer_resource_name": "id",
+      "consumer_param": "id",
+      "consumer_endpoint": "/projects/{id}/variables",
+      "consumer_method": "POST"
+    },
+    {
+      "producer_endpoint": "/projects/{id}/variables",
+      "producer_method": "GET",
+      "producer_resource_name": "key",
+      "consumer_param": "key",
+      "consumer_endpoint": "/projects/{id}/variables",
+      "consumer_method": "POST"
+    },
+    {
+      "producer_endpoint": "/projects",
+      "producer_method": "POST",
+      "producer_resource_name": "id",
+      "consumer_param": "id",
+      "consumer_endpoint": "/projects/{id}/variables",
+      "consumer_method": "GET"
+    },
+    {
+      "producer_endpoint": "/projects",
+      "producer_method": "POST",
+      "producer_resource_name": "id",
+      "consumer_param": "id",
+      "consumer_endpoint": "/projects/{id}/variables/{key}",
+      "consumer_method": "PUT"
+    },
+    {
+      "producer_endpoint": "/projects/{id}/variables",
+      "producer_method": "POST",
+      "producer_resource_name": "key",
+      "consumer_param": "key",
+      "consumer_endpoint": "/projects/{id}/variables/{key}",
+      "consumer_method": "PUT"
+    },
+    {
+      "producer_endpoint": "/projects",
+      "producer_method": "POST",
+      "producer_resource_name": "id",
+      "consumer_param": "id",
+      "consumer_endpoint": "/projects/{id}/variables/{key}",
+      "consumer_method": "GET"
+    },
+    {
+      "producer_endpoint": "/projects/{id}/variables",
+      "producer_method": "POST",
+      "producer_resource_name": "key",
+      "consumer_param": "key",
+      "consumer_endpoint": "/projects/{id}/variables/{key}",
+      "consumer_method": "GET"
+    },
+    {
+      "producer_endpoint": "/projects",
+      "producer_method": "POST",
+      "producer_resource_name": "id",
+      "consumer_param": "id",
+      "consumer_endpoint": "/projects/{id}/variables/{key}",
+      "consumer_method": "DELETE"
+    },
+    {
+      "producer_endpoint": "/projects/{id}/variables",
+      "producer_method": "POST",
+      "producer_resource_name": "key",
+      "consumer_param": "key",
+      "consumer_endpoint": "/projects/{id}/variables/{key}",
+      "consumer_method": "DELETE"
+    },
+    {
+      "producer_endpoint": "/runners",
+      "producer_method": "GET",
+      "producer_resource_name": "id",
+      "consumer_param": "id",
+      "consumer_endpoint": "/runners/{id}",
+      "consumer_method": "PUT"
+    },
+    {
+      "producer_endpoint": "/runners",
+      "producer_method": "GET",
+      "producer_resource_name": "id",
+      "consumer_param": "id",
+      "consumer_endpoint": "/runners/{id}",
+      "consumer_method": "GET"
+    },
+    {
+      "producer_endpoint": "/runners",
+      "producer_method": "GET",
+      "producer_resource_name": "id",
+      "consumer_param": "id",
+      "consumer_endpoint": "/runners/{id}",
+      "consumer_method": "DELETE"
+    },
+    {
+      "producer_endpoint": "/snippets",
+      "producer_method": "POST",
+      "producer_resource_name": "id",
+      "consumer_param": "id",
+      "consumer_endpoint": "/snippets/{id}",
+      "consumer_method": "PUT"
+    },
+    {
+      "producer_endpoint": "/snippets",
+      "producer_method": "GET",
+      "producer_resource_name": "id",
+      "consumer_param": "id",
+      "consumer_endpoint": "/snippets/{id}",
+      "consumer_method": "GET"
+    },
+    {
+      "producer_endpoint": "/snippets",
+      "producer_method": "POST",
+      "producer_resource_name": "id",
+      "consumer_param": "id",
+      "consumer_endpoint": "/snippets/{id}",
+      "consumer_method": "DELETE"
+    },
+    {
+      "producer_endpoint": "/snippets",
+      "producer_method": "POST",
+      "producer_resource_name": "id",
+      "consumer_param": "id",
+      "consumer_endpoint": "/snippets/{id}/raw",
+      "consumer_method": "GET"
+    },
+    {
+      "producer_endpoint": "/templates/dockerfiles",
+      "producer_method": "GET",
+      "producer_resource_name": "name",
+      "consumer_param": "name",
+      "consumer_endpoint": "/templates/dockerfiles/{name}",
+      "consumer_method": "GET"
+    },
+    {
+      "producer_endpoint": "/templates/gitignores",
+      "producer_method": "GET",
+      "producer_resource_name": "name",
+      "consumer_param": "name",
+      "consumer_endpoint": "/templates/gitignores/{name}",
+      "consumer_method": "GET"
+    },
+    {
+      "producer_endpoint": "/templates/gitlab_ci_ymls",
+      "producer_method": "GET",
+      "producer_resource_name": "name",
+      "consumer_param": "name",
+      "consumer_endpoint": "/templates/gitlab_ci_ymls/{name}",
+      "consumer_method": "GET"
+    },
+    {
+      "producer_endpoint": "/templates/licenses",
+      "producer_method": "GET",
+      "producer_resource_name": "name",
+      "consumer_param": "name",
+      "consumer_endpoint": "/templates/licenses/{name}",
+      "consumer_method": "GET"
+    },
+    {
+      "producer_endpoint": "/todos",
+      "producer_method": "GET",
+      "producer_resource_name": "id",
+      "consumer_param": "id",
+      "consumer_endpoint": "/todos/{id}",
+      "consumer_method": "DELETE"
+    },
+    {
+      "producer_endpoint": "/user/emails",
+      "producer_method": "POST",
+      "producer_resource_name": "id",
+      "consumer_param": "email_id",
+      "consumer_endpoint": "/user/emails/{email_id}",
+      "consumer_method": "GET"
+    },
+    {
+      "producer_endpoint": "/user/emails",
+      "producer_method": "POST",
+      "producer_resource_name": "id",
+      "consumer_param": "email_id",
+      "consumer_endpoint": "/user/emails/{email_id}",
+      "consumer_method": "DELETE"
+    },
+    {
+      "producer_endpoint": "/user/keys",
+      "producer_method": "POST",
+      "producer_resource_name": "id",
+      "consumer_param": "key_id",
+      "consumer_endpoint": "/user/keys/{key_id}",
+      "consumer_method": "GET"
+    },
+    {
+      "producer_endpoint": "/user/keys",
+      "producer_method": "POST",
+      "producer_resource_name": "id",
+      "consumer_param": "key_id",
+      "consumer_endpoint": "/user/keys/{key_id}",
+      "consumer_method": "DELETE"
+    },
+    {
+      "producer_endpoint": "/users",
+      "producer_method": "POST",
+      "producer_resource_name": "id",
+      "consumer_param": "id",
+      "consumer_endpoint": "/users/{id}",
+      "consumer_method": "PUT"
+    },
+    {
+      "producer_endpoint": "/users",
+      "producer_method": "POST",
+      "producer_resource_name": "id",
+      "consumer_param": "id",
+      "consumer_endpoint": "/users/{id}",
+      "consumer_method": "GET"
+    },
+    {
+      "producer_endpoint": "/users",
+      "producer_method": "POST",
+      "producer_resource_name": "id",
+      "consumer_param": "id",
+      "consumer_endpoint": "/users/{id}",
+      "consumer_method": "DELETE"
+    },
+    {
+      "producer_endpoint": "/users",
+      "producer_method": "POST",
+      "producer_resource_name": "id",
+      "consumer_param": "id",
+      "consumer_endpoint": "/users/{id}/block",
+      "consumer_method": "PUT"
+    },
+    {
+      "producer_endpoint": "/users",
+      "producer_method": "POST",
+      "producer_resource_name": "id",
+      "consumer_param": "id",
+      "consumer_endpoint": "/users/{id}/emails",
+      "consumer_method": "POST"
+    },
+    {
+      "producer_endpoint": "/users",
+      "producer_method": "POST",
+      "producer_resource_name": "id",
+      "consumer_param": "id",
+      "consumer_endpoint": "/users/{id}/emails",
+      "consumer_method": "GET"
+    },
+    {
+      "producer_endpoint": "/users",
+      "producer_method": "POST",
+      "producer_resource_name": "id",
+      "consumer_param": "id",
+      "consumer_endpoint": "/users/{id}/emails/{email_id}",
+      "consumer_method": "DELETE"
+    },
+    {
+      "producer_endpoint": "/users/{id}/emails",
+      "producer_method": "POST",
+      "producer_resource_name": "id",
+      "consumer_param": "email_id",
+      "consumer_endpoint": "/users/{id}/emails/{email_id}",
+      "consumer_method": "DELETE"
+    },
+    {
+      "producer_endpoint": "/users",
+      "producer_method": "POST",
+      "producer_resource_name": "id",
+      "consumer_param": "id",
+      "consumer_endpoint": "/users/{id}/events",
+      "consumer_method": "GET"
+    },
+    {
+      "producer_endpoint": "/users",
+      "producer_method": "POST",
+      "producer_resource_name": "id",
+      "consumer_param": "id",
+      "consumer_endpoint": "/users/{id}/keys",
+      "consumer_method": "POST"
+    },
+    {
+      "producer_endpoint": "/users",
+      "producer_method": "POST",
+      "producer_resource_name": "id",
+      "consumer_param": "id",
+      "consumer_endpoint": "/users/{id}/keys",
+      "consumer_method": "GET"
+    },
+    {
+      "producer_endpoint": "/users",
+      "producer_method": "POST",
+      "producer_resource_name": "id",
+      "consumer_param": "id",
+      "consumer_endpoint": "/users/{id}/keys/{key_id}",
+      "consumer_method": "DELETE"
+    },
+    {
+      "producer_endpoint": "/users/{id}/keys",
+      "producer_method": "POST",
+      "producer_resource_name": "id",
+      "consumer_param": "key_id",
+      "consumer_endpoint": "/users/{id}/keys/{key_id}",
+      "consumer_method": "DELETE"
+    },
+    {
+      "producer_endpoint": "/users",
+      "producer_method": "POST",
+      "producer_resource_name": "id",
+      "consumer_param": "id",
+      "consumer_endpoint": "/users/{id}/unblock",
+      "consumer_method": "PUT"
+    }
+  ]
+}
